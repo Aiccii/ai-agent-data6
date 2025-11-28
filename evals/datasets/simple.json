@@ -1,0 +1,40 @@
+{
+    "chicken_rice": {
+        "cal": 550,
+        "protein": 42,
+        "carbs": 60,
+        "fat": 12,
+        "micros": {
+            "fiber": 3,
+            "iron_mg": 1.2,
+            "vitamin_c_mg": 0
+        },
+        "cost": 3.8
+    },
+
+    "salad_tuna": {
+        "cal": 320,
+        "protein": 28,
+        "carbs": 8,
+        "fat": 14,
+        "micros": {
+            "fiber": 5,
+            "iron_mg": 0.8,
+            "vitamin_c_mg": 18
+        },
+        "cost": 2.4
+    },
+
+    "beef_wrap": {
+        "cal": 720,
+        "protein": 46,
+        "carbs": 62,
+        "fat": 28,
+        "micros": {
+            "fiber": 4,
+            "iron_mg": 2.5,
+            "vitamin_c_mg": 6
+        },
+        "cost": 5.2
+    }
+}
