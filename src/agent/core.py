@@ -1,13 +1,15 @@
 from abc import ABC, abstractmethod
 import os
-import google.generativeai as genai
+from google import genai
 from .prompts import get_prompt
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+# Initialize the GenAI client
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # LLM utility
 def llm(prompt: str) -> str:
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    model = client.get_model("gemini-1.5-flash")
     response = model.generate_content(prompt)
     return response.text
 

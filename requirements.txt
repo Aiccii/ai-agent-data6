@@ -1,1 +1,4 @@
 # make sure to put == this time
+
+google~=3.0.0
+pydantic~=2.12.5
