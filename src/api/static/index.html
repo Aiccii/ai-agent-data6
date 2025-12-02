@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Planning Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Meal Planning Assistant</h1>
+            <p>Plan your meals, track nutrition, and stay on budget</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hello! I'm your meal planning assistant. Tell me about your dietary preferences, budget, and goals, and I'll create a personalized meal plan for you.
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <textarea
+                id="userInput"
+                placeholder="Type your message... (e.g., 'Create a weekly meal plan for $50 budget with high protein')"
+                rows="1"
+            ></textarea>
+            <button id="sendButton" onclick="sendMessage()">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
