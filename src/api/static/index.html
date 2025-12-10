@@ -7,32 +7,60 @@
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <h1>Meal Planning Assistant</h1>
-            <p>Plan your meals, track nutrition, and stay on budget</p>
-        </div>
+    <div class="app-container">
+        <!-- Sidebar with profiles -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>User Profiles</h2>
+                <p>Select a profile or describe your needs</p>
+            </div>
+            <div class="profile-list" id="profileList">
+                <!-- Profiles will be loaded here -->
+            </div>
+        </aside>
 
-        <div class="chat-messages" id="chatMessages">
-            <div class="message bot-message">
-                <div class="message-content">
-                    Hello! I'm your meal planning assistant. Tell me about your dietary preferences, budget, and goals, and I'll create a personalized meal plan for you.
+        <!-- Main chat area -->
+        <main class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <button class="menu-toggle" id="menuToggle">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                        </svg>
+                    </button>
+                    <div class="header-content">
+                        <h1>Meal Planning Assistant</h1>
+                        <p>Plan your meals, track nutrition, and stay on budget</p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Hello! I'm your meal planning assistant. You can:</p>
+                            <ul>
+                                <li>Select a <strong>profile</strong> from the sidebar</li>
+                                <li>Or describe your dietary needs below</li>
+                            </ul>
+                            <p>I'll create a personalized weekly meal plan with nutrition info and shopping list!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea
+                        id="userInput"
+                        placeholder="Describe your needs... (e.g., 'I'm a student on a tight budget' or 'High protein meals for fitness')"
+                        rows="1"
+                    ></textarea>
+                    <button id="sendButton" onclick="sendMessage()">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
-        </div>
-
-        <div class="chat-input-container">
-            <textarea
-                id="userInput"
-                placeholder="Type your message... (e.g., 'Create a weekly meal plan for $50 budget with high protein')"
-                rows="1"
-            ></textarea>
-            <button id="sendButton" onclick="sendMessage()">
-                <svg viewBox="0 0 24 24" width="24" height="24">
-                    <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-                </svg>
-            </button>
-        </div>
+        </main>
     </div>
 
     <script src="/static/script.js"></script>
