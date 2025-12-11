@@ -1,6 +1,15 @@
-# data6-ai-agent-project
+# Multi-Agent Recipe and Meal Planner
 
+A sophisticated AI-powered meal planning system that uses multiple specialized agents to create personalized meal plans considering nutrition, preferences, budget, and cooking time. Features real-time price scraping from Belgian supermarkets (Delhaize, Colruyt, Albert Heijn, Carrefour).
 
+## Features
+
+- 🧠 **Multi-Agent System**: 4 specialized agents (Nutritionist, Budget, Curator, Scheduler)
+- 💰 **Real-Time Pricing**: Scrapes prices from Belgian supermarkets for accurate budget calculations
+- 🛒 **Smart Shopping Lists**: Store-specific shopping lists with price comparisons
+- 📊 **RAG Integration**: ChromaDB for intelligent recipe retrieval
+- 🎯 **Constraint Optimization**: Balances nutrition, budget, and preferences
+- 🐳 **Docker Ready**: Full containerization with Docker Compose
 
 ## Getting started
 
