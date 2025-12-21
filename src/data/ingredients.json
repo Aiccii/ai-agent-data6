@@ -1,0 +1,856 @@
+{
+  "metadata": {
+    "description": "Ingredient price data with cost per gram for meal cost calculation",
+    "currency": "EUR",
+    "last_updated": "2025-12",
+    "sources": ["Albert Heijn", "Delhaize", "Colruyt"]
+  },
+  "ingredients": {
+    "chicken breast": {
+      "price_per_gram": 0.00899,
+      "price_per_kg": 8.99,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "chicken thighs": {
+      "price_per_gram": 0.00624,
+      "price_per_kg": 6.24,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "ground beef": {
+      "price_per_gram": 0.01548,
+      "price_per_kg": 15.48,
+      "typical_serving_grams": 125,
+      "category": "protein"
+    },
+    "beef": {
+      "price_per_gram": 0.03098,
+      "price_per_kg": 30.98,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "pork": {
+      "price_per_gram": 0.01898,
+      "price_per_kg": 18.98,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "ham": {
+      "price_per_gram": 0.0132,
+      "price_per_kg": 13.20,
+      "typical_serving_grams": 50,
+      "category": "protein"
+    },
+    "bacon": {
+      "price_per_gram": 0.01445,
+      "price_per_kg": 14.45,
+      "typical_serving_grams": 40,
+      "category": "protein"
+    },
+    "sausage": {
+      "price_per_gram": 0.00936,
+      "price_per_kg": 9.36,
+      "typical_serving_grams": 100,
+      "category": "protein"
+    },
+    "turkey": {
+      "price_per_gram": 0.02448,
+      "price_per_kg": 24.48,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "salmon": {
+      "price_per_gram": 0.03873,
+      "price_per_kg": 38.73,
+      "typical_serving_grams": 125,
+      "category": "protein"
+    },
+    "tuna": {
+      "price_per_gram": 0.01594,
+      "price_per_kg": 15.94,
+      "typical_serving_grams": 100,
+      "category": "protein"
+    },
+    "shrimp": {
+      "price_per_gram": 0.0462,
+      "price_per_kg": 46.20,
+      "typical_serving_grams": 100,
+      "category": "protein"
+    },
+    "cod": {
+      "price_per_gram": 0.03123,
+      "price_per_kg": 31.23,
+      "typical_serving_grams": 150,
+      "category": "protein"
+    },
+    "eggs": {
+      "price_per_gram": 0.00483,
+      "price_per_kg": 4.83,
+      "typical_serving_grams": 60,
+      "category": "protein",
+      "notes": "Price per egg ~0.29, avg egg 60g"
+    },
+    "tomato": {
+      "price_per_gram": 0.00239,
+      "price_per_kg": 2.39,
+      "typical_serving_grams": 80,
+      "category": "vegetable"
+    },
+    "cherry tomatoes": {
+      "price_per_gram": 0.00398,
+      "price_per_kg": 3.98,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "onion": {
+      "price_per_gram": 0.00144,
+      "price_per_kg": 1.44,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "red onion": {
+      "price_per_gram": 0.00198,
+      "price_per_kg": 1.98,
+      "typical_serving_grams": 40,
+      "category": "vegetable"
+    },
+    "garlic": {
+      "price_per_gram": 0.00545,
+      "price_per_kg": 5.45,
+      "typical_serving_grams": 5,
+      "category": "vegetable"
+    },
+    "lettuce": {
+      "price_per_gram": 0.00459,
+      "price_per_kg": 4.59,
+      "typical_serving_grams": 30,
+      "category": "vegetable",
+      "notes": "Per recipe portion"
+    },
+    "romaine lettuce": {
+      "price_per_gram": 0.00459,
+      "price_per_kg": 4.59,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "bell pepper": {
+      "price_per_gram": 0.00578,
+      "price_per_kg": 5.78,
+      "typical_serving_grams": 40,
+      "category": "vegetable"
+    },
+    "potato": {
+      "price_per_gram": 0.00143,
+      "price_per_kg": 1.43,
+      "typical_serving_grams": 150,
+      "category": "vegetable"
+    },
+    "carrot": {
+      "price_per_gram": 0.00139,
+      "price_per_kg": 1.39,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "broccoli": {
+      "price_per_gram": 0.00378,
+      "price_per_kg": 3.78,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "zucchini": {
+      "price_per_gram": 0.00318,
+      "price_per_kg": 3.18,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "cucumber": {
+      "price_per_gram": 0.0028,
+      "price_per_kg": 2.80,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "spinach": {
+      "price_per_gram": 0.0107,
+      "price_per_kg": 10.70,
+      "typical_serving_grams": 40,
+      "category": "vegetable"
+    },
+    "mushrooms": {
+      "price_per_gram": 0.00676,
+      "price_per_kg": 6.76,
+      "typical_serving_grams": 60,
+      "category": "vegetable"
+    },
+    "asparagus": {
+      "price_per_gram": 0.01048,
+      "price_per_kg": 10.48,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "celery": {
+      "price_per_gram": 0.00414,
+      "price_per_kg": 4.14,
+      "typical_serving_grams": 30,
+      "category": "vegetable"
+    },
+    "peas": {
+      "price_per_gram": 0.00318,
+      "price_per_kg": 3.18,
+      "typical_serving_grams": 50,
+      "category": "vegetable"
+    },
+    "mixed vegetables": {
+      "price_per_gram": 0.004,
+      "price_per_kg": 4.00,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "chickpeas": {
+      "price_per_gram": 0.003,
+      "price_per_kg": 3.00,
+      "typical_serving_grams": 80,
+      "category": "legumes"
+    },
+    "diced tomatoes": {
+      "price_per_gram": 0.002,
+      "price_per_kg": 2.00,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "canned tomatoes": {
+      "price_per_gram": 0.002,
+      "price_per_kg": 2.00,
+      "typical_serving_grams": 200,
+      "category": "vegetable"
+    },
+    "cabbage": {
+      "price_per_gram": 0.000925,
+      "price_per_kg": 0.93,
+      "typical_serving_grams": 150,
+      "category": "vegetable"
+    },
+    "leek": {
+      "price_per_gram": 0.00318,
+      "price_per_kg": 3.18,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "corn": {
+      "price_per_gram": 0.00414,
+      "price_per_kg": 4.14,
+      "typical_serving_grams": 80,
+      "category": "vegetable"
+    },
+    "cauliflower": {
+      "price_per_gram": 0.00264,
+      "price_per_kg": 2.64,
+      "typical_serving_grams": 150,
+      "category": "vegetable",
+      "notes": "Avg head 1kg"
+    },
+    "green beans": {
+      "price_per_gram": 0.00478,
+      "price_per_kg": 4.78,
+      "typical_serving_grams": 100,
+      "category": "vegetable"
+    },
+    "avocado": {
+      "price_per_gram": 0.00995,
+      "price_per_kg": 9.95,
+      "typical_serving_grams": 150,
+      "category": "vegetable",
+      "notes": "Avg avocado 160g"
+    },
+    "milk": {
+      "price_per_gram": 0.00124,
+      "price_per_kg": 1.24,
+      "typical_serving_grams": 250,
+      "category": "dairy"
+    },
+    "cheese": {
+      "price_per_gram": 0.01656,
+      "price_per_kg": 16.56,
+      "typical_serving_grams": 30,
+      "category": "dairy"
+    },
+    "butter": {
+      "price_per_gram": 0.01056,
+      "price_per_kg": 10.56,
+      "typical_serving_grams": 15,
+      "category": "dairy"
+    },
+    "cream": {
+      "price_per_gram": 0.00576,
+      "price_per_kg": 5.76,
+      "typical_serving_grams": 50,
+      "category": "dairy"
+    },
+    "sour cream": {
+      "price_per_gram": 0.00695,
+      "price_per_kg": 6.95,
+      "typical_serving_grams": 30,
+      "category": "dairy"
+    },
+    "yogurt": {
+      "price_per_gram": 0.00248,
+      "price_per_kg": 2.48,
+      "typical_serving_grams": 150,
+      "category": "dairy"
+    },
+    "mozzarella": {
+      "price_per_gram": 0.01712,
+      "price_per_kg": 17.12,
+      "typical_serving_grams": 125,
+      "category": "dairy"
+    },
+    "parmesan": {
+      "price_per_gram": 0.0424,
+      "price_per_kg": 42.40,
+      "typical_serving_grams": 20,
+      "category": "dairy"
+    },
+    "feta cheese": {
+      "price_per_gram": 0.01195,
+      "price_per_kg": 11.95,
+      "typical_serving_grams": 50,
+      "category": "dairy"
+    },
+    "ricotta": {
+      "price_per_gram": 0.00956,
+      "price_per_kg": 9.56,
+      "typical_serving_grams": 125,
+      "category": "dairy"
+    },
+    "pasta": {
+      "price_per_gram": 0.00278,
+      "price_per_kg": 2.78,
+      "typical_serving_grams": 100,
+      "category": "grains"
+    },
+    "noodles": {
+      "price_per_gram": 0.00278,
+      "price_per_kg": 2.78,
+      "typical_serving_grams": 100,
+      "category": "grains"
+    },
+    "rice": {
+      "price_per_gram": 0.00209,
+      "price_per_kg": 2.09,
+      "typical_serving_grams": 75,
+      "category": "grains"
+    },
+    "bread": {
+      "price_per_gram": 0.0023,
+      "price_per_kg": 2.30,
+      "typical_serving_grams": 60,
+      "category": "grains"
+    },
+    "flour": {
+      "price_per_gram": 0.00084,
+      "price_per_kg": 0.84,
+      "typical_serving_grams": 50,
+      "category": "grains"
+    },
+    "breadcrumbs": {
+      "price_per_gram": 0.00278,
+      "price_per_kg": 2.78,
+      "typical_serving_grams": 30,
+      "category": "grains"
+    },
+    "tortillas": {
+      "price_per_gram": 0.00475,
+      "price_per_kg": 4.75,
+      "typical_serving_grams": 50,
+      "category": "grains",
+      "notes": "8 pack ~400g"
+    },
+    "pita bread": {
+      "price_per_gram": 0.00396,
+      "price_per_kg": 3.96,
+      "typical_serving_grams": 60,
+      "category": "grains",
+      "notes": "6 pack ~400g"
+    },
+    "couscous": {
+      "price_per_gram": 0.00338,
+      "price_per_kg": 3.38,
+      "typical_serving_grams": 60,
+      "category": "grains"
+    },
+    "quinoa": {
+      "price_per_gram": 0.00748,
+      "price_per_kg": 7.48,
+      "typical_serving_grams": 60,
+      "category": "grains"
+    },
+    "oats": {
+      "price_per_gram": 0.00248,
+      "price_per_kg": 2.48,
+      "typical_serving_grams": 50,
+      "category": "grains"
+    },
+    "croutons": {
+      "price_per_gram": 0.00795,
+      "price_per_kg": 7.95,
+      "typical_serving_grams": 30,
+      "category": "grains"
+    },
+    "granola": {
+      "price_per_gram": 0.00578,
+      "price_per_kg": 5.78,
+      "typical_serving_grams": 50,
+      "category": "grains"
+    },
+    "olive oil": {
+      "price_per_gram": 0.01178,
+      "price_per_kg": 11.78,
+      "typical_serving_grams": 15,
+      "category": "oils"
+    },
+    "oil": {
+      "price_per_gram": 0.00239,
+      "price_per_kg": 2.39,
+      "typical_serving_grams": 15,
+      "category": "oils"
+    },
+    "soy sauce": {
+      "price_per_gram": 0.00713,
+      "price_per_kg": 7.13,
+      "typical_serving_grams": 15,
+      "category": "condiments"
+    },
+    "vinegar": {
+      "price_per_gram": 0.00248,
+      "price_per_kg": 2.48,
+      "typical_serving_grams": 15,
+      "category": "condiments"
+    },
+    "balsamic vinegar": {
+      "price_per_gram": 0.01056,
+      "price_per_kg": 10.56,
+      "typical_serving_grams": 15,
+      "category": "condiments"
+    },
+    "mustard": {
+      "price_per_gram": 0.00464,
+      "price_per_kg": 4.64,
+      "typical_serving_grams": 10,
+      "category": "condiments"
+    },
+    "mayo": {
+      "price_per_gram": 0.00478,
+      "price_per_kg": 4.78,
+      "typical_serving_grams": 20,
+      "category": "condiments"
+    },
+    "mayonnaise": {
+      "price_per_gram": 0.00448,
+      "price_per_kg": 4.48,
+      "typical_serving_grams": 20,
+      "category": "condiments"
+    },
+    "honey": {
+      "price_per_gram": 0.00748,
+      "price_per_kg": 7.48,
+      "typical_serving_grams": 20,
+      "category": "condiments"
+    },
+    "lemon": {
+      "price_per_gram": 0.00526,
+      "price_per_kg": 5.26,
+      "typical_serving_grams": 60,
+      "category": "condiments",
+      "notes": "Avg lemon 60g"
+    },
+    "lime": {
+      "price_per_gram": 0.00775,
+      "price_per_kg": 7.75,
+      "typical_serving_grams": 50,
+      "category": "condiments",
+      "notes": "Avg lime 50g"
+    },
+    "bbq sauce": {
+      "price_per_gram": 0.00378,
+      "price_per_kg": 3.78,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "salsa": {
+      "price_per_gram": 0.00598,
+      "price_per_kg": 5.98,
+      "typical_serving_grams": 50,
+      "category": "sauces"
+    },
+    "teriyaki sauce": {
+      "price_per_gram": 0.00797,
+      "price_per_kg": 7.97,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "pesto": {
+      "price_per_gram": 0.0132,
+      "price_per_kg": 13.20,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "tzatziki": {
+      "price_per_gram": 0.00756,
+      "price_per_kg": 7.56,
+      "typical_serving_grams": 40,
+      "category": "sauces"
+    },
+    "caesar dressing": {
+      "price_per_gram": 0.00956,
+      "price_per_kg": 9.56,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "hummus": {
+      "price_per_gram": 0.00945,
+      "price_per_kg": 9.45,
+      "typical_serving_grams": 50,
+      "category": "sauces"
+    },
+    "peanut butter": {
+      "price_per_gram": 0.00528,
+      "price_per_kg": 5.28,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "coconut milk": {
+      "price_per_gram": 0.00361,
+      "price_per_kg": 3.61,
+      "typical_serving_grams": 100,
+      "category": "sauces"
+    },
+    "chicken broth": {
+      "price_per_gram": 0.00139,
+      "price_per_kg": 1.39,
+      "typical_serving_grams": 250,
+      "category": "sauces"
+    },
+    "white wine": {
+      "price_per_gram": 0.00578,
+      "price_per_kg": 5.78,
+      "typical_serving_grams": 60,
+      "category": "sauces"
+    },
+    "curry powder": {
+      "price_per_gram": 0.0318,
+      "price_per_kg": 31.80,
+      "typical_serving_grams": 5,
+      "category": "spices"
+    },
+    "cumin": {
+      "price_per_gram": 0.0248,
+      "price_per_kg": 24.80,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "herbs": {
+      "price_per_gram": 0.0695,
+      "price_per_kg": 69.50,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "oregano": {
+      "price_per_gram": 0.057,
+      "price_per_kg": 57.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "basil": {
+      "price_per_gram": 0.053,
+      "price_per_kg": 53.00,
+      "typical_serving_grams": 5,
+      "category": "spices",
+      "notes": "Fresh pot ~30g usable"
+    },
+    "parsley": {
+      "price_per_gram": 0.0188,
+      "price_per_kg": 18.80,
+      "typical_serving_grams": 5,
+      "category": "spices",
+      "notes": "Bunch ~50g"
+    },
+    "dill": {
+      "price_per_gram": 0.0218,
+      "price_per_kg": 21.80,
+      "typical_serving_grams": 5,
+      "category": "spices",
+      "notes": "Bunch ~50g"
+    },
+    "ginger": {
+      "price_per_gram": 0.0047,
+      "price_per_kg": 4.70,
+      "typical_serving_grams": 10,
+      "category": "spices"
+    },
+    "cinnamon": {
+      "price_per_gram": 0.0278,
+      "price_per_kg": 27.80,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "chili flakes": {
+      "price_per_gram": 0.0278,
+      "price_per_kg": 27.80,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "sesame seeds": {
+      "price_per_gram": 0.00795,
+      "price_per_kg": 7.95,
+      "typical_serving_grams": 10,
+      "category": "spices"
+    },
+    "capers": {
+      "price_per_gram": 0.0189,
+      "price_per_kg": 18.90,
+      "typical_serving_grams": 15,
+      "category": "spices"
+    },
+    "beans": {
+      "price_per_gram": 0.00261,
+      "price_per_kg": 2.61,
+      "typical_serving_grams": 100,
+      "category": "legumes"
+    },
+    "kidney beans": {
+      "price_per_gram": 0.00311,
+      "price_per_kg": 3.11,
+      "typical_serving_grams": 100,
+      "category": "legumes"
+    },
+    "black beans": {
+      "price_per_gram": 0.00311,
+      "price_per_kg": 3.11,
+      "typical_serving_grams": 100,
+      "category": "legumes"
+    },
+    "lentils": {
+      "price_per_gram": 0.00318,
+      "price_per_kg": 3.18,
+      "typical_serving_grams": 80,
+      "category": "legumes"
+    },
+    "olives": {
+      "price_per_gram": 0.0073,
+      "price_per_kg": 7.30,
+      "typical_serving_grams": 30,
+      "category": "legumes"
+    },
+    "banana": {
+      "price_per_gram": 0.00144,
+      "price_per_kg": 1.44,
+      "typical_serving_grams": 120,
+      "category": "fruit"
+    },
+    "blueberries": {
+      "price_per_gram": 0.02093,
+      "price_per_kg": 20.93,
+      "typical_serving_grams": 80,
+      "category": "fruit"
+    },
+    "strawberries": {
+      "price_per_gram": 0.00723,
+      "price_per_kg": 7.23,
+      "typical_serving_grams": 100,
+      "category": "fruit"
+    },
+    "maple syrup": {
+      "price_per_gram": 0.02096,
+      "price_per_kg": 20.96,
+      "typical_serving_grams": 30,
+      "category": "sweeteners"
+    },
+    "salt": {
+      "price_per_gram": 0.0005,
+      "price_per_kg": 0.50,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "pepper": {
+      "price_per_gram": 0.012,
+      "price_per_kg": 12.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "black pepper": {
+      "price_per_gram": 0.012,
+      "price_per_kg": 12.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "sugar": {
+      "price_per_gram": 0.001,
+      "price_per_kg": 1.00,
+      "typical_serving_grams": 10,
+      "category": "sweeteners"
+    },
+    "paprika": {
+      "price_per_gram": 0.025,
+      "price_per_kg": 25.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "thyme": {
+      "price_per_gram": 0.045,
+      "price_per_kg": 45.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "rosemary": {
+      "price_per_gram": 0.04,
+      "price_per_kg": 40.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "bay leaves": {
+      "price_per_gram": 0.06,
+      "price_per_kg": 60.00,
+      "typical_serving_grams": 1,
+      "category": "spices"
+    },
+    "nutmeg": {
+      "price_per_gram": 0.035,
+      "price_per_kg": 35.00,
+      "typical_serving_grams": 1,
+      "category": "spices"
+    },
+    "chili powder": {
+      "price_per_gram": 0.028,
+      "price_per_kg": 28.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "garlic powder": {
+      "price_per_gram": 0.022,
+      "price_per_kg": 22.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "onion powder": {
+      "price_per_gram": 0.02,
+      "price_per_kg": 20.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    },
+    "vanilla": {
+      "price_per_gram": 0.15,
+      "price_per_kg": 150.00,
+      "typical_serving_grams": 2,
+      "category": "spices",
+      "notes": "Vanilla extract"
+    },
+    "tomato paste": {
+      "price_per_gram": 0.004,
+      "price_per_kg": 4.00,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "tomato sauce": {
+      "price_per_gram": 0.003,
+      "price_per_kg": 3.00,
+      "typical_serving_grams": 100,
+      "category": "sauces"
+    },
+    "ketchup": {
+      "price_per_gram": 0.004,
+      "price_per_kg": 4.00,
+      "typical_serving_grams": 20,
+      "category": "sauces"
+    },
+    "worcestershire sauce": {
+      "price_per_gram": 0.012,
+      "price_per_kg": 12.00,
+      "typical_serving_grams": 10,
+      "category": "sauces"
+    },
+    "vegetable broth": {
+      "price_per_gram": 0.0012,
+      "price_per_kg": 1.20,
+      "typical_serving_grams": 250,
+      "category": "sauces"
+    },
+    "beef broth": {
+      "price_per_gram": 0.0015,
+      "price_per_kg": 1.50,
+      "typical_serving_grams": 250,
+      "category": "sauces"
+    },
+    "mixed greens": {
+      "price_per_gram": 0.012,
+      "price_per_kg": 12.00,
+      "typical_serving_grams": 60,
+      "category": "vegetable"
+    },
+    "salad greens": {
+      "price_per_gram": 0.012,
+      "price_per_kg": 12.00,
+      "typical_serving_grams": 60,
+      "category": "vegetable"
+    },
+    "vinaigrette": {
+      "price_per_gram": 0.008,
+      "price_per_kg": 8.00,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "vinaigrette dressing": {
+      "price_per_gram": 0.008,
+      "price_per_kg": 8.00,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "salad dressing": {
+      "price_per_gram": 0.007,
+      "price_per_kg": 7.00,
+      "typical_serving_grams": 30,
+      "category": "sauces"
+    },
+    "bay leaf": {
+      "price_per_gram": 0.06,
+      "price_per_kg": 60.00,
+      "typical_serving_grams": 1,
+      "category": "spices"
+    },
+    "dried thyme": {
+      "price_per_gram": 0.045,
+      "price_per_kg": 45.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "dried oregano": {
+      "price_per_gram": 0.057,
+      "price_per_kg": 57.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "dried basil": {
+      "price_per_gram": 0.053,
+      "price_per_kg": 53.00,
+      "typical_serving_grams": 2,
+      "category": "spices"
+    },
+    "fresh thyme": {
+      "price_per_gram": 0.05,
+      "price_per_kg": 50.00,
+      "typical_serving_grams": 5,
+      "category": "spices"
+    },
+    "fresh basil": {
+      "price_per_gram": 0.053,
+      "price_per_kg": 53.00,
+      "typical_serving_grams": 5,
+      "category": "spices"
+    },
+    "italian seasoning": {
+      "price_per_gram": 0.04,
+      "price_per_kg": 40.00,
+      "typical_serving_grams": 3,
+      "category": "spices"
+    }
+  }
+}

@@ -1,0 +1,2348 @@
+[
+  {
+    "name": "Spaghetti Bolognese",
+    "ingredients": [
+      "pasta",
+      "ground beef",
+      "tomato",
+      "onion",
+      "garlic",
+      "olive oil"
+    ],
+    "calories": 650,
+    "protein": 35,
+    "carbs": 70,
+    "fat": 22,
+    "cost": 3.38,
+    "prep_time": 30,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Grilled Chicken Salad",
+    "ingredients": [
+      "chicken breast",
+      "lettuce",
+      "tomato",
+      "cucumber",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 350,
+    "protein": 40,
+    "carbs": 12,
+    "fat": 15,
+    "cost": 2.85,
+    "prep_time": 15,
+    "tags": "healthy lunch low-carb high-protein quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Vegetable Stir Fry",
+    "ingredients": [
+      "broccoli",
+      "bell pepper",
+      "carrot",
+      "soy sauce",
+      "garlic",
+      "rice"
+    ],
+    "calories": 380,
+    "protein": 10,
+    "carbs": 65,
+    "fat": 8,
+    "cost": 1.88,
+    "prep_time": 20,
+    "tags": "vegetarian quick healthy asian",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Salmon with Vegetables",
+    "ingredients": [
+      "salmon",
+      "asparagus",
+      "lemon",
+      "olive oil",
+      "garlic"
+    ],
+    "calories": 450,
+    "protein": 42,
+    "carbs": 8,
+    "fat": 28,
+    "cost": 5.62,
+    "prep_time": 25,
+    "tags": "fish healthy high-protein low-carb dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Curry",
+    "ingredients": [
+      "chicken breast",
+      "coconut milk",
+      "curry powder",
+      "onion",
+      "rice",
+      "garlic"
+    ],
+    "calories": 580,
+    "protein": 35,
+    "carbs": 45,
+    "fat": 28,
+    "cost": 3.15,
+    "prep_time": 35,
+    "tags": "indian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Greek Salad",
+    "ingredients": [
+      "cucumber",
+      "tomato",
+      "feta cheese",
+      "olive oil",
+      "olives",
+      "onion"
+    ],
+    "calories": 280,
+    "protein": 8,
+    "carbs": 15,
+    "fat": 22,
+    "cost": 2.25,
+    "prep_time": 10,
+    "tags": "vegetarian quick healthy lunch low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Tacos",
+    "ingredients": [
+      "ground beef",
+      "tortillas",
+      "lettuce",
+      "cheese",
+      "tomato",
+      "sour cream"
+    ],
+    "calories": 520,
+    "protein": 28,
+    "carbs": 35,
+    "fat": 30,
+    "cost": 3.0,
+    "prep_time": 20,
+    "tags": "mexican dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Pasta Primavera",
+    "ingredients": [
+      "pasta",
+      "zucchini",
+      "bell pepper",
+      "tomato",
+      "parmesan",
+      "olive oil"
+    ],
+    "calories": 420,
+    "protein": 14,
+    "carbs": 62,
+    "fat": 14,
+    "cost": 2.4,
+    "prep_time": 25,
+    "tags": "vegetarian italian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Omelette",
+    "ingredients": [
+      "eggs",
+      "cheese",
+      "ham",
+      "bell pepper",
+      "onion",
+      "butter"
+    ],
+    "calories": 380,
+    "protein": 26,
+    "carbs": 4,
+    "fat": 28,
+    "cost": 1.88,
+    "prep_time": 10,
+    "tags": "breakfast quick high-protein low-carb",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Tuna Sandwich",
+    "ingredients": [
+      "tuna",
+      "bread",
+      "mayonnaise",
+      "lettuce",
+      "tomato"
+    ],
+    "calories": 420,
+    "protein": 30,
+    "carbs": 35,
+    "fat": 18,
+    "cost": 2.1,
+    "prep_time": 10,
+    "tags": "lunch quick high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Soup",
+    "ingredients": [
+      "chicken breast",
+      "carrot",
+      "celery",
+      "pasta",
+      "onion",
+      "chicken broth"
+    ],
+    "calories": 320,
+    "protein": 28,
+    "carbs": 30,
+    "fat": 8,
+    "cost": 2.62,
+    "prep_time": 40,
+    "tags": "soup healthy comfort dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Mushroom Risotto",
+    "ingredients": [
+      "rice",
+      "mushrooms",
+      "parmesan",
+      "white wine",
+      "onion",
+      "butter"
+    ],
+    "calories": 480,
+    "protein": 12,
+    "carbs": 65,
+    "fat": 18,
+    "cost": 3.0,
+    "prep_time": 35,
+    "tags": "italian vegetarian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Fish and Chips",
+    "ingredients": [
+      "cod",
+      "potato",
+      "flour",
+      "oil",
+      "peas"
+    ],
+    "calories": 750,
+    "protein": 35,
+    "carbs": 70,
+    "fat": 35,
+    "cost": 3.75,
+    "prep_time": 30,
+    "tags": "british dinner fish",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Caesar Salad",
+    "ingredients": [
+      "lettuce",
+      "parmesan",
+      "croutons",
+      "caesar dressing",
+      "chicken breast"
+    ],
+    "calories": 400,
+    "protein": 32,
+    "carbs": 18,
+    "fat": 24,
+    "cost": 3.38,
+    "prep_time": 15,
+    "tags": "salad lunch high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pulled Pork Sandwich",
+    "ingredients": [
+      "pork",
+      "bbq sauce",
+      "cabbage",
+      "bread"
+    ],
+    "calories": 620,
+    "protein": 38,
+    "carbs": 45,
+    "fat": 30,
+    "cost": 3.6,
+    "prep_time": 180,
+    "tags": "american dinner high-protein slow-cook",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Veggie Burger",
+    "ingredients": [
+      "black beans",
+      "bread",
+      "lettuce",
+      "tomato",
+      "avocado",
+      "onion"
+    ],
+    "calories": 450,
+    "protein": 18,
+    "carbs": 55,
+    "fat": 18,
+    "cost": 2.62,
+    "prep_time": 20,
+    "tags": "vegetarian lunch healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Shrimp Scampi",
+    "ingredients": [
+      "shrimp",
+      "pasta",
+      "garlic",
+      "white wine",
+      "butter",
+      "parsley"
+    ],
+    "calories": 520,
+    "protein": 32,
+    "carbs": 50,
+    "fat": 20,
+    "cost": 6.0,
+    "prep_time": 20,
+    "tags": "seafood italian dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Fajitas",
+    "ingredients": [
+      "chicken breast",
+      "bell pepper",
+      "onion",
+      "tortillas",
+      "salsa",
+      "sour cream"
+    ],
+    "calories": 480,
+    "protein": 35,
+    "carbs": 40,
+    "fat": 18,
+    "cost": 3.38,
+    "prep_time": 25,
+    "tags": "mexican dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Minestrone Soup",
+    "ingredients": [
+      "kidney beans",
+      "pasta",
+      "tomato",
+      "carrot",
+      "celery",
+      "zucchini"
+    ],
+    "calories": 280,
+    "protein": 12,
+    "carbs": 45,
+    "fat": 6,
+    "cost": 1.88,
+    "prep_time": 35,
+    "tags": "soup vegetarian italian healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Teriyaki Chicken Bowl",
+    "ingredients": [
+      "chicken breast",
+      "rice",
+      "broccoli",
+      "teriyaki sauce",
+      "sesame seeds"
+    ],
+    "calories": 550,
+    "protein": 38,
+    "carbs": 55,
+    "fat": 18,
+    "cost": 3.0,
+    "prep_time": 25,
+    "tags": "asian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Caprese Salad",
+    "ingredients": [
+      "mozzarella",
+      "tomato",
+      "basil",
+      "olive oil",
+      "balsamic vinegar"
+    ],
+    "calories": 320,
+    "protein": 18,
+    "carbs": 8,
+    "fat": 24,
+    "cost": 3.0,
+    "prep_time": 10,
+    "tags": "italian vegetarian quick lunch low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Stir Fry",
+    "ingredients": [
+      "beef",
+      "broccoli",
+      "soy sauce",
+      "garlic",
+      "ginger",
+      "rice"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 45,
+    "fat": 20,
+    "cost": 4.12,
+    "prep_time": 20,
+    "tags": "asian dinner high-protein quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Pancakes",
+    "ingredients": [
+      "flour",
+      "eggs",
+      "milk",
+      "butter",
+      "maple syrup",
+      "blueberries"
+    ],
+    "calories": 450,
+    "protein": 12,
+    "carbs": 65,
+    "fat": 16,
+    "cost": 1.5,
+    "prep_time": 15,
+    "tags": "breakfast quick",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Lentil Soup",
+    "ingredients": [
+      "lentils",
+      "carrot",
+      "celery",
+      "onion",
+      "tomato",
+      "cumin"
+    ],
+    "calories": 320,
+    "protein": 18,
+    "carbs": 45,
+    "fat": 6,
+    "cost": 1.5,
+    "prep_time": 40,
+    "tags": "soup vegetarian healthy high-protein budget",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Grilled Steak",
+    "ingredients": [
+      "beef",
+      "potato",
+      "asparagus",
+      "butter",
+      "garlic"
+    ],
+    "calories": 750,
+    "protein": 55,
+    "carbs": 35,
+    "fat": 42,
+    "cost": 9.0,
+    "prep_time": 25,
+    "tags": "dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Tomato Basil Pasta",
+    "ingredients": [
+      "pasta",
+      "tomato",
+      "basil",
+      "garlic",
+      "olive oil",
+      "parmesan"
+    ],
+    "calories": 420,
+    "protein": 12,
+    "carbs": 68,
+    "fat": 12,
+    "cost": 2.1,
+    "prep_time": 20,
+    "tags": "italian vegetarian dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Egg Fried Rice",
+    "ingredients": [
+      "rice",
+      "eggs",
+      "peas",
+      "carrot",
+      "soy sauce",
+      "onion"
+    ],
+    "calories": 380,
+    "protein": 14,
+    "carbs": 58,
+    "fat": 10,
+    "cost": 1.65,
+    "prep_time": 15,
+    "tags": "asian vegetarian quick budget",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Schnitzel",
+    "ingredients": [
+      "chicken breast",
+      "flour",
+      "eggs",
+      "breadcrumbs",
+      "lemon",
+      "potato"
+    ],
+    "calories": 580,
+    "protein": 42,
+    "carbs": 45,
+    "fat": 25,
+    "cost": 3.38,
+    "prep_time": 30,
+    "tags": "german dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Vegetable Lasagna",
+    "ingredients": [
+      "pasta",
+      "zucchini",
+      "spinach",
+      "ricotta",
+      "tomato",
+      "mozzarella"
+    ],
+    "calories": 480,
+    "protein": 22,
+    "carbs": 52,
+    "fat": 20,
+    "cost": 3.6,
+    "prep_time": 60,
+    "tags": "italian vegetarian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Salmon Salad",
+    "ingredients": [
+      "salmon",
+      "lettuce",
+      "cucumber",
+      "tomato",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 380,
+    "protein": 35,
+    "carbs": 10,
+    "fat": 22,
+    "cost": 4.88,
+    "prep_time": 15,
+    "tags": "healthy lunch low-carb high-protein fish",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Cheese Quesadilla",
+    "ingredients": [
+      "tortillas",
+      "cheese",
+      "bell pepper",
+      "onion",
+      "sour cream"
+    ],
+    "calories": 420,
+    "protein": 18,
+    "carbs": 38,
+    "fat": 22,
+    "cost": 2.1,
+    "prep_time": 10,
+    "tags": "mexican quick vegetarian lunch",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pork Chops",
+    "ingredients": [
+      "pork",
+      "potato",
+      "green beans",
+      "butter",
+      "garlic"
+    ],
+    "calories": 520,
+    "protein": 40,
+    "carbs": 30,
+    "fat": 28,
+    "cost": 3.9,
+    "prep_time": 30,
+    "tags": "dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Stuffed Bell Peppers",
+    "ingredients": [
+      "bell pepper",
+      "ground beef",
+      "rice",
+      "tomato",
+      "onion",
+      "cheese"
+    ],
+    "calories": 450,
+    "protein": 28,
+    "carbs": 40,
+    "fat": 20,
+    "cost": 3.15,
+    "prep_time": 45,
+    "tags": "dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Avocado Toast",
+    "ingredients": [
+      "bread",
+      "avocado",
+      "eggs",
+      "tomato",
+      "olive oil"
+    ],
+    "calories": 380,
+    "protein": 14,
+    "carbs": 35,
+    "fat": 22,
+    "cost": 2.25,
+    "prep_time": 10,
+    "tags": "breakfast quick healthy vegetarian",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Chicken Wrap",
+    "ingredients": [
+      "chicken breast",
+      "tortillas",
+      "lettuce",
+      "tomato",
+      "cheese",
+      "mayo"
+    ],
+    "calories": 480,
+    "protein": 35,
+    "carbs": 38,
+    "fat": 22,
+    "cost": 3.0,
+    "prep_time": 15,
+    "tags": "lunch quick high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Stroganoff",
+    "ingredients": [
+      "beef",
+      "mushrooms",
+      "sour cream",
+      "onion",
+      "pasta",
+      "butter"
+    ],
+    "calories": 620,
+    "protein": 38,
+    "carbs": 48,
+    "fat": 32,
+    "cost": 4.88,
+    "prep_time": 35,
+    "tags": "russian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Shakshuka",
+    "ingredients": [
+      "eggs",
+      "tomato",
+      "bell pepper",
+      "onion",
+      "garlic",
+      "cumin"
+    ],
+    "calories": 320,
+    "protein": 18,
+    "carbs": 22,
+    "fat": 18,
+    "cost": 2.1,
+    "prep_time": 25,
+    "tags": "middle-eastern breakfast vegetarian healthy",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Spinach Salad",
+    "ingredients": [
+      "spinach",
+      "bacon",
+      "eggs",
+      "onion",
+      "olive oil",
+      "vinegar"
+    ],
+    "calories": 320,
+    "protein": 18,
+    "carbs": 8,
+    "fat": 24,
+    "cost": 2.4,
+    "prep_time": 15,
+    "tags": "salad lunch low-carb healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Potato Soup",
+    "ingredients": [
+      "potato",
+      "onion",
+      "celery",
+      "milk",
+      "butter",
+      "cheese"
+    ],
+    "calories": 380,
+    "protein": 12,
+    "carbs": 45,
+    "fat": 18,
+    "cost": 1.88,
+    "prep_time": 35,
+    "tags": "soup comfort vegetarian",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Honey Garlic Chicken",
+    "ingredients": [
+      "chicken breast",
+      "honey",
+      "garlic",
+      "soy sauce",
+      "rice",
+      "broccoli"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 52,
+    "fat": 14,
+    "cost": 3.38,
+    "prep_time": 30,
+    "tags": "asian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Bruschetta",
+    "ingredients": [
+      "bread",
+      "tomato",
+      "basil",
+      "garlic",
+      "olive oil",
+      "balsamic vinegar"
+    ],
+    "calories": 220,
+    "protein": 6,
+    "carbs": 32,
+    "fat": 8,
+    "cost": 1.5,
+    "prep_time": 15,
+    "tags": "italian appetizer vegetarian quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Tuna Pasta",
+    "ingredients": [
+      "pasta",
+      "tuna",
+      "tomato",
+      "olives",
+      "garlic",
+      "olive oil"
+    ],
+    "calories": 480,
+    "protein": 28,
+    "carbs": 58,
+    "fat": 14,
+    "cost": 2.62,
+    "prep_time": 20,
+    "tags": "italian dinner quick fish",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Cauliflower Rice Bowl",
+    "ingredients": [
+      "cauliflower",
+      "chicken breast",
+      "bell pepper",
+      "onion",
+      "soy sauce",
+      "garlic"
+    ],
+    "calories": 320,
+    "protein": 35,
+    "carbs": 18,
+    "fat": 12,
+    "cost": 3.0,
+    "prep_time": 25,
+    "tags": "low-carb healthy high-protein dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Mushroom Omelette",
+    "ingredients": [
+      "eggs",
+      "mushrooms",
+      "cheese",
+      "butter",
+      "parsley"
+    ],
+    "calories": 350,
+    "protein": 22,
+    "carbs": 4,
+    "fat": 26,
+    "cost": 2.1,
+    "prep_time": 12,
+    "tags": "breakfast quick low-carb high-protein",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "BBQ Chicken",
+    "ingredients": [
+      "chicken breast",
+      "bbq sauce",
+      "potato",
+      "corn",
+      "butter"
+    ],
+    "calories": 550,
+    "protein": 40,
+    "carbs": 48,
+    "fat": 20,
+    "cost": 3.38,
+    "prep_time": 40,
+    "tags": "american dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Zucchini Noodles",
+    "ingredients": [
+      "zucchini",
+      "tomato",
+      "garlic",
+      "olive oil",
+      "parmesan",
+      "basil"
+    ],
+    "calories": 180,
+    "protein": 8,
+    "carbs": 15,
+    "fat": 12,
+    "cost": 2.25,
+    "prep_time": 15,
+    "tags": "low-carb vegetarian healthy quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Alfredo",
+    "ingredients": [
+      "chicken breast",
+      "pasta",
+      "cream",
+      "parmesan",
+      "garlic",
+      "butter"
+    ],
+    "calories": 680,
+    "protein": 42,
+    "carbs": 55,
+    "fat": 32,
+    "cost": 4.12,
+    "prep_time": 30,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Tomato Soup",
+    "ingredients": [
+      "tomato",
+      "onion",
+      "garlic",
+      "cream",
+      "basil",
+      "olive oil"
+    ],
+    "calories": 220,
+    "protein": 4,
+    "carbs": 28,
+    "fat": 12,
+    "cost": 1.65,
+    "prep_time": 30,
+    "tags": "soup vegetarian comfort",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Ham and Cheese Sandwich",
+    "ingredients": [
+      "bread",
+      "ham",
+      "cheese",
+      "lettuce",
+      "tomato",
+      "mustard"
+    ],
+    "calories": 420,
+    "protein": 24,
+    "carbs": 38,
+    "fat": 20,
+    "cost": 1.88,
+    "prep_time": 5,
+    "tags": "lunch quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Veggie Omelette",
+    "ingredients": [
+      "eggs",
+      "bell pepper",
+      "onion",
+      "tomato",
+      "cheese",
+      "butter"
+    ],
+    "calories": 340,
+    "protein": 20,
+    "carbs": 8,
+    "fat": 26,
+    "cost": 1.88,
+    "prep_time": 12,
+    "tags": "breakfast quick vegetarian low-carb",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Garlic Butter Salmon",
+    "ingredients": [
+      "salmon",
+      "butter",
+      "garlic",
+      "lemon",
+      "asparagus",
+      "rice"
+    ],
+    "calories": 580,
+    "protein": 45,
+    "carbs": 35,
+    "fat": 30,
+    "cost": 6.0,
+    "prep_time": 25,
+    "tags": "fish dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Couscous Salad",
+    "ingredients": [
+      "couscous",
+      "cucumber",
+      "tomato",
+      "feta cheese",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 350,
+    "protein": 12,
+    "carbs": 48,
+    "fat": 14,
+    "cost": 2.4,
+    "prep_time": 15,
+    "tags": "vegetarian lunch healthy quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Fried Rice",
+    "ingredients": [
+      "rice",
+      "chicken breast",
+      "eggs",
+      "peas",
+      "carrot",
+      "soy sauce"
+    ],
+    "calories": 480,
+    "protein": 32,
+    "carbs": 55,
+    "fat": 14,
+    "cost": 2.85,
+    "prep_time": 20,
+    "tags": "asian dinner quick high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Baked Potato",
+    "ingredients": [
+      "potato",
+      "cheese",
+      "bacon",
+      "sour cream",
+      "butter"
+    ],
+    "calories": 480,
+    "protein": 18,
+    "carbs": 52,
+    "fat": 24,
+    "cost": 2.1,
+    "prep_time": 60,
+    "tags": "comfort dinner vegetarian",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Shrimp Fried Rice",
+    "ingredients": [
+      "rice",
+      "shrimp",
+      "eggs",
+      "peas",
+      "carrot",
+      "soy sauce"
+    ],
+    "calories": 450,
+    "protein": 28,
+    "carbs": 55,
+    "fat": 12,
+    "cost": 4.12,
+    "prep_time": 20,
+    "tags": "asian dinner seafood quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Spinach Pasta",
+    "ingredients": [
+      "pasta",
+      "spinach",
+      "garlic",
+      "cream",
+      "parmesan",
+      "butter"
+    ],
+    "calories": 480,
+    "protein": 16,
+    "carbs": 58,
+    "fat": 20,
+    "cost": 2.62,
+    "prep_time": 20,
+    "tags": "italian vegetarian dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Meatballs",
+    "ingredients": [
+      "ground beef",
+      "breadcrumbs",
+      "eggs",
+      "onion",
+      "tomato",
+      "pasta"
+    ],
+    "calories": 580,
+    "protein": 32,
+    "carbs": 52,
+    "fat": 26,
+    "cost": 3.38,
+    "prep_time": 40,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Pita",
+    "ingredients": [
+      "chicken breast",
+      "pita bread",
+      "lettuce",
+      "tomato",
+      "cucumber",
+      "yogurt"
+    ],
+    "calories": 420,
+    "protein": 35,
+    "carbs": 38,
+    "fat": 14,
+    "cost": 2.85,
+    "prep_time": 20,
+    "tags": "mediterranean lunch high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Broccoli Soup",
+    "ingredients": [
+      "broccoli",
+      "onion",
+      "potato",
+      "milk",
+      "cheese",
+      "butter"
+    ],
+    "calories": 280,
+    "protein": 12,
+    "carbs": 28,
+    "fat": 14,
+    "cost": 1.88,
+    "prep_time": 30,
+    "tags": "soup vegetarian healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Burrito",
+    "ingredients": [
+      "ground beef",
+      "tortillas",
+      "rice",
+      "beans",
+      "cheese",
+      "salsa"
+    ],
+    "calories": 650,
+    "protein": 32,
+    "carbs": 65,
+    "fat": 28,
+    "cost": 3.38,
+    "prep_time": 25,
+    "tags": "mexican dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Quinoa Bowl",
+    "ingredients": [
+      "quinoa",
+      "chicken breast",
+      "bell pepper",
+      "cucumber",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 450,
+    "protein": 35,
+    "carbs": 42,
+    "fat": 16,
+    "cost": 3.6,
+    "prep_time": 25,
+    "tags": "healthy dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Cheese Pasta",
+    "ingredients": [
+      "pasta",
+      "cheese",
+      "milk",
+      "butter",
+      "garlic"
+    ],
+    "calories": 520,
+    "protein": 18,
+    "carbs": 62,
+    "fat": 22,
+    "cost": 2.1,
+    "prep_time": 15,
+    "tags": "italian vegetarian quick comfort",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Turkey Sandwich",
+    "ingredients": [
+      "bread",
+      "turkey",
+      "lettuce",
+      "tomato",
+      "cheese",
+      "mayo"
+    ],
+    "calories": 380,
+    "protein": 28,
+    "carbs": 35,
+    "fat": 16,
+    "cost": 2.4,
+    "prep_time": 8,
+    "tags": "lunch quick high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Vegetable Curry",
+    "ingredients": [
+      "potato",
+      "carrot",
+      "peas",
+      "coconut milk",
+      "curry powder",
+      "rice"
+    ],
+    "calories": 420,
+    "protein": 10,
+    "carbs": 58,
+    "fat": 18,
+    "cost": 2.25,
+    "prep_time": 35,
+    "tags": "indian vegetarian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Bacon and Eggs",
+    "ingredients": [
+      "eggs",
+      "bacon",
+      "bread",
+      "butter",
+      "tomato"
+    ],
+    "calories": 480,
+    "protein": 26,
+    "carbs": 25,
+    "fat": 32,
+    "cost": 2.62,
+    "prep_time": 15,
+    "tags": "breakfast high-protein",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Salmon Rice Bowl",
+    "ingredients": [
+      "salmon",
+      "rice",
+      "cucumber",
+      "avocado",
+      "soy sauce",
+      "sesame seeds"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 48,
+    "fat": 22,
+    "cost": 5.25,
+    "prep_time": 25,
+    "tags": "asian fish dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Leek Soup",
+    "ingredients": [
+      "leek",
+      "potato",
+      "onion",
+      "cream",
+      "butter",
+      "chicken broth"
+    ],
+    "calories": 280,
+    "protein": 6,
+    "carbs": 32,
+    "fat": 16,
+    "cost": 2.1,
+    "prep_time": 35,
+    "tags": "soup french comfort",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Noodle Soup",
+    "ingredients": [
+      "chicken breast",
+      "noodles",
+      "carrot",
+      "celery",
+      "onion",
+      "chicken broth"
+    ],
+    "calories": 320,
+    "protein": 28,
+    "carbs": 32,
+    "fat": 8,
+    "cost": 2.62,
+    "prep_time": 40,
+    "tags": "soup healthy comfort",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Beef and Broccoli",
+    "ingredients": [
+      "beef",
+      "broccoli",
+      "soy sauce",
+      "garlic",
+      "ginger",
+      "rice"
+    ],
+    "calories": 480,
+    "protein": 35,
+    "carbs": 42,
+    "fat": 18,
+    "cost": 4.12,
+    "prep_time": 25,
+    "tags": "asian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Margherita Pizza",
+    "ingredients": [
+      "flour",
+      "tomato",
+      "mozzarella",
+      "basil",
+      "olive oil"
+    ],
+    "calories": 580,
+    "protein": 22,
+    "carbs": 68,
+    "fat": 24,
+    "cost": 3.0,
+    "prep_time": 45,
+    "tags": "italian dinner vegetarian",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Souvlaki",
+    "ingredients": [
+      "chicken breast",
+      "pita bread",
+      "tomato",
+      "onion",
+      "yogurt",
+      "cucumber"
+    ],
+    "calories": 450,
+    "protein": 38,
+    "carbs": 35,
+    "fat": 18,
+    "cost": 3.15,
+    "prep_time": 30,
+    "tags": "greek dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Carrot Soup",
+    "ingredients": [
+      "carrot",
+      "onion",
+      "potato",
+      "cream",
+      "ginger",
+      "butter"
+    ],
+    "calories": 220,
+    "protein": 4,
+    "carbs": 32,
+    "fat": 10,
+    "cost": 1.65,
+    "prep_time": 30,
+    "tags": "soup vegetarian healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pesto Pasta",
+    "ingredients": [
+      "pasta",
+      "pesto",
+      "parmesan",
+      "olive oil",
+      "garlic"
+    ],
+    "calories": 520,
+    "protein": 16,
+    "carbs": 58,
+    "fat": 26,
+    "cost": 2.85,
+    "prep_time": 15,
+    "tags": "italian vegetarian quick dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Salad Sandwich",
+    "ingredients": [
+      "chicken breast",
+      "bread",
+      "mayo",
+      "celery",
+      "lettuce",
+      "onion"
+    ],
+    "calories": 420,
+    "protein": 32,
+    "carbs": 35,
+    "fat": 18,
+    "cost": 2.62,
+    "prep_time": 15,
+    "tags": "lunch quick high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Vegetable Soup",
+    "ingredients": [
+      "carrot",
+      "celery",
+      "potato",
+      "tomato",
+      "onion",
+      "chicken broth"
+    ],
+    "calories": 180,
+    "protein": 6,
+    "carbs": 32,
+    "fat": 4,
+    "cost": 1.5,
+    "prep_time": 35,
+    "tags": "soup vegetarian healthy budget",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Sausage and Peppers",
+    "ingredients": [
+      "sausage",
+      "bell pepper",
+      "onion",
+      "tomato",
+      "garlic",
+      "bread"
+    ],
+    "calories": 520,
+    "protein": 22,
+    "carbs": 38,
+    "fat": 32,
+    "cost": 3.38,
+    "prep_time": 30,
+    "tags": "italian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Greek Chicken",
+    "ingredients": [
+      "chicken breast",
+      "lemon",
+      "garlic",
+      "olive oil",
+      "oregano",
+      "potato"
+    ],
+    "calories": 480,
+    "protein": 42,
+    "carbs": 32,
+    "fat": 20,
+    "cost": 3.38,
+    "prep_time": 45,
+    "tags": "greek dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "French Toast",
+    "ingredients": [
+      "bread",
+      "eggs",
+      "milk",
+      "butter",
+      "maple syrup",
+      "cinnamon"
+    ],
+    "calories": 420,
+    "protein": 14,
+    "carbs": 52,
+    "fat": 18,
+    "cost": 1.65,
+    "prep_time": 15,
+    "tags": "breakfast quick",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Shrimp Salad",
+    "ingredients": [
+      "shrimp",
+      "lettuce",
+      "tomato",
+      "cucumber",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 280,
+    "protein": 28,
+    "carbs": 12,
+    "fat": 14,
+    "cost": 4.5,
+    "prep_time": 15,
+    "tags": "seafood lunch healthy low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pasta Carbonara",
+    "ingredients": [
+      "pasta",
+      "bacon",
+      "eggs",
+      "parmesan",
+      "garlic",
+      "cream"
+    ],
+    "calories": 650,
+    "protein": 28,
+    "carbs": 58,
+    "fat": 34,
+    "cost": 3.38,
+    "prep_time": 25,
+    "tags": "italian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Grilled Vegetables",
+    "ingredients": [
+      "zucchini",
+      "bell pepper",
+      "onion",
+      "olive oil",
+      "garlic",
+      "herbs"
+    ],
+    "calories": 180,
+    "protein": 4,
+    "carbs": 18,
+    "fat": 12,
+    "cost": 1.88,
+    "prep_time": 20,
+    "tags": "vegetarian healthy low-carb quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Beef Tacos",
+    "ingredients": [
+      "ground beef",
+      "tortillas",
+      "cheese",
+      "lettuce",
+      "tomato",
+      "sour cream"
+    ],
+    "calories": 520,
+    "protein": 28,
+    "carbs": 38,
+    "fat": 28,
+    "cost": 3.0,
+    "prep_time": 20,
+    "tags": "mexican dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Mushroom Soup",
+    "ingredients": [
+      "mushrooms",
+      "onion",
+      "cream",
+      "butter",
+      "garlic",
+      "chicken broth"
+    ],
+    "calories": 240,
+    "protein": 6,
+    "carbs": 18,
+    "fat": 18,
+    "cost": 2.1,
+    "prep_time": 30,
+    "tags": "soup vegetarian comfort",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Parmesan",
+    "ingredients": [
+      "chicken breast",
+      "tomato",
+      "mozzarella",
+      "parmesan",
+      "breadcrumbs",
+      "pasta"
+    ],
+    "calories": 620,
+    "protein": 45,
+    "carbs": 48,
+    "fat": 28,
+    "cost": 4.12,
+    "prep_time": 40,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Egg Salad Sandwich",
+    "ingredients": [
+      "eggs",
+      "bread",
+      "mayo",
+      "mustard",
+      "lettuce",
+      "onion"
+    ],
+    "calories": 380,
+    "protein": 18,
+    "carbs": 32,
+    "fat": 22,
+    "cost": 1.65,
+    "prep_time": 15,
+    "tags": "lunch quick vegetarian",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pork Stir Fry",
+    "ingredients": [
+      "pork",
+      "bell pepper",
+      "broccoli",
+      "soy sauce",
+      "garlic",
+      "rice"
+    ],
+    "calories": 480,
+    "protein": 32,
+    "carbs": 45,
+    "fat": 18,
+    "cost": 3.6,
+    "prep_time": 25,
+    "tags": "asian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Caprese Sandwich",
+    "ingredients": [
+      "bread",
+      "mozzarella",
+      "tomato",
+      "basil",
+      "olive oil",
+      "balsamic vinegar"
+    ],
+    "calories": 420,
+    "protein": 18,
+    "carbs": 38,
+    "fat": 22,
+    "cost": 2.62,
+    "prep_time": 10,
+    "tags": "italian lunch vegetarian quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Caesar Wrap",
+    "ingredients": [
+      "chicken breast",
+      "tortillas",
+      "lettuce",
+      "parmesan",
+      "caesar dressing"
+    ],
+    "calories": 480,
+    "protein": 38,
+    "carbs": 32,
+    "fat": 24,
+    "cost": 3.15,
+    "prep_time": 15,
+    "tags": "lunch quick high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Black Bean Soup",
+    "ingredients": [
+      "black beans",
+      "onion",
+      "garlic",
+      "cumin",
+      "tomato",
+      "chicken broth"
+    ],
+    "calories": 280,
+    "protein": 14,
+    "carbs": 42,
+    "fat": 4,
+    "cost": 1.65,
+    "prep_time": 35,
+    "tags": "soup vegetarian healthy budget",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Grilled Cheese",
+    "ingredients": [
+      "bread",
+      "cheese",
+      "butter"
+    ],
+    "calories": 380,
+    "protein": 14,
+    "carbs": 32,
+    "fat": 24,
+    "cost": 1.35,
+    "prep_time": 10,
+    "tags": "lunch quick vegetarian comfort budget",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Salmon Pasta",
+    "ingredients": [
+      "pasta",
+      "salmon",
+      "cream",
+      "garlic",
+      "lemon",
+      "dill"
+    ],
+    "calories": 580,
+    "protein": 35,
+    "carbs": 52,
+    "fat": 26,
+    "cost": 5.62,
+    "prep_time": 25,
+    "tags": "italian fish dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Vegetable Fried Rice",
+    "ingredients": [
+      "rice",
+      "eggs",
+      "carrot",
+      "peas",
+      "onion",
+      "soy sauce"
+    ],
+    "calories": 380,
+    "protein": 12,
+    "carbs": 58,
+    "fat": 12,
+    "cost": 1.88,
+    "prep_time": 20,
+    "tags": "asian vegetarian quick budget",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Gyro",
+    "ingredients": [
+      "chicken breast",
+      "pita bread",
+      "tomato",
+      "onion",
+      "tzatziki",
+      "lettuce"
+    ],
+    "calories": 450,
+    "protein": 35,
+    "carbs": 38,
+    "fat": 18,
+    "cost": 3.38,
+    "prep_time": 25,
+    "tags": "greek lunch high-protein",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Creamy Mushroom Pasta",
+    "ingredients": [
+      "pasta",
+      "mushrooms",
+      "cream",
+      "garlic",
+      "parmesan",
+      "butter"
+    ],
+    "calories": 520,
+    "protein": 16,
+    "carbs": 55,
+    "fat": 26,
+    "cost": 2.85,
+    "prep_time": 25,
+    "tags": "italian vegetarian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "BLT Sandwich",
+    "ingredients": [
+      "bread",
+      "bacon",
+      "lettuce",
+      "tomato",
+      "mayo"
+    ],
+    "calories": 420,
+    "protein": 18,
+    "carbs": 32,
+    "fat": 26,
+    "cost": 2.4,
+    "prep_time": 10,
+    "tags": "lunch quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Chili",
+    "ingredients": [
+      "ground beef",
+      "kidney beans",
+      "tomato",
+      "onion",
+      "bell pepper",
+      "cumin"
+    ],
+    "calories": 480,
+    "protein": 32,
+    "carbs": 38,
+    "fat": 22,
+    "cost": 3.0,
+    "prep_time": 45,
+    "tags": "mexican dinner high-protein comfort",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Oatmeal",
+    "ingredients": [
+      "oats",
+      "milk",
+      "honey",
+      "banana",
+      "cinnamon"
+    ],
+    "calories": 320,
+    "protein": 10,
+    "carbs": 52,
+    "fat": 8,
+    "cost": 1.12,
+    "prep_time": 10,
+    "tags": "breakfast quick healthy budget",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Tuna Salad",
+    "ingredients": [
+      "tuna",
+      "lettuce",
+      "tomato",
+      "cucumber",
+      "olive oil",
+      "lemon"
+    ],
+    "calories": 280,
+    "protein": 32,
+    "carbs": 10,
+    "fat": 14,
+    "cost": 2.62,
+    "prep_time": 10,
+    "tags": "lunch healthy low-carb high-protein quick fish",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Stuffed Mushrooms",
+    "ingredients": [
+      "mushrooms",
+      "cheese",
+      "breadcrumbs",
+      "garlic",
+      "parsley",
+      "butter"
+    ],
+    "calories": 280,
+    "protein": 12,
+    "carbs": 22,
+    "fat": 18,
+    "cost": 2.4,
+    "prep_time": 30,
+    "tags": "appetizer vegetarian",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Lettuce Wraps",
+    "ingredients": [
+      "chicken breast",
+      "lettuce",
+      "carrot",
+      "soy sauce",
+      "garlic",
+      "ginger"
+    ],
+    "calories": 280,
+    "protein": 32,
+    "carbs": 12,
+    "fat": 12,
+    "cost": 2.85,
+    "prep_time": 20,
+    "tags": "asian low-carb high-protein healthy",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Potato Salad",
+    "ingredients": [
+      "potato",
+      "eggs",
+      "mayo",
+      "mustard",
+      "celery",
+      "onion"
+    ],
+    "calories": 320,
+    "protein": 8,
+    "carbs": 38,
+    "fat": 16,
+    "cost": 1.88,
+    "prep_time": 30,
+    "tags": "side vegetarian",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Garlic Shrimp",
+    "ingredients": [
+      "shrimp",
+      "garlic",
+      "butter",
+      "lemon",
+      "parsley",
+      "pasta"
+    ],
+    "calories": 450,
+    "protein": 32,
+    "carbs": 42,
+    "fat": 18,
+    "cost": 5.25,
+    "prep_time": 20,
+    "tags": "seafood dinner quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Bean Salad",
+    "ingredients": [
+      "kidney beans",
+      "black beans",
+      "corn",
+      "bell pepper",
+      "onion",
+      "olive oil"
+    ],
+    "calories": 320,
+    "protein": 14,
+    "carbs": 48,
+    "fat": 10,
+    "cost": 1.88,
+    "prep_time": 15,
+    "tags": "vegetarian healthy lunch budget",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Chicken Piccata",
+    "ingredients": [
+      "chicken breast",
+      "lemon",
+      "capers",
+      "butter",
+      "flour",
+      "pasta"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 42,
+    "fat": 22,
+    "cost": 3.75,
+    "prep_time": 30,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Hummus Wrap",
+    "ingredients": [
+      "tortillas",
+      "hummus",
+      "cucumber",
+      "tomato",
+      "lettuce",
+      "feta cheese"
+    ],
+    "calories": 380,
+    "protein": 14,
+    "carbs": 45,
+    "fat": 18,
+    "cost": 2.4,
+    "prep_time": 10,
+    "tags": "vegetarian lunch healthy quick",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Baked Chicken Thighs",
+    "ingredients": [
+      "chicken thighs",
+      "potato",
+      "garlic",
+      "olive oil",
+      "lemon",
+      "herbs"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 32,
+    "fat": 28,
+    "cost": 3.0,
+    "prep_time": 50,
+    "tags": "dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Cucumber Salad",
+    "ingredients": [
+      "cucumber",
+      "onion",
+      "vinegar",
+      "olive oil",
+      "dill"
+    ],
+    "calories": 120,
+    "protein": 2,
+    "carbs": 12,
+    "fat": 8,
+    "cost": 1.35,
+    "prep_time": 10,
+    "tags": "side vegetarian healthy quick low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Pasta Aglio e Olio",
+    "ingredients": [
+      "pasta",
+      "garlic",
+      "olive oil",
+      "parsley",
+      "chili flakes",
+      "parmesan"
+    ],
+    "calories": 420,
+    "protein": 12,
+    "carbs": 58,
+    "fat": 16,
+    "cost": 1.88,
+    "prep_time": 15,
+    "tags": "italian vegetarian quick budget dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Tenders",
+    "ingredients": [
+      "chicken breast",
+      "flour",
+      "eggs",
+      "breadcrumbs",
+      "oil"
+    ],
+    "calories": 450,
+    "protein": 38,
+    "carbs": 32,
+    "fat": 20,
+    "cost": 3.0,
+    "prep_time": 25,
+    "tags": "dinner high-protein quick",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Roasted Vegetables",
+    "ingredients": [
+      "potato",
+      "carrot",
+      "onion",
+      "bell pepper",
+      "olive oil",
+      "herbs"
+    ],
+    "calories": 280,
+    "protein": 6,
+    "carbs": 42,
+    "fat": 12,
+    "cost": 1.88,
+    "prep_time": 40,
+    "tags": "vegetarian healthy side",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Fish Tacos",
+    "ingredients": [
+      "cod",
+      "tortillas",
+      "cabbage",
+      "lime",
+      "sour cream",
+      "salsa"
+    ],
+    "calories": 420,
+    "protein": 28,
+    "carbs": 38,
+    "fat": 18,
+    "cost": 3.75,
+    "prep_time": 25,
+    "tags": "mexican fish dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Yogurt Parfait",
+    "ingredients": [
+      "yogurt",
+      "granola",
+      "honey",
+      "blueberries",
+      "strawberries"
+    ],
+    "calories": 320,
+    "protein": 12,
+    "carbs": 48,
+    "fat": 10,
+    "cost": 1.88,
+    "prep_time": 5,
+    "tags": "breakfast quick healthy",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Lemon Herb Chicken",
+    "ingredients": [
+      "chicken breast",
+      "lemon",
+      "garlic",
+      "herbs",
+      "olive oil",
+      "rice"
+    ],
+    "calories": 480,
+    "protein": 42,
+    "carbs": 38,
+    "fat": 18,
+    "cost": 3.38,
+    "prep_time": 35,
+    "tags": "dinner high-protein healthy",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Cabbage Soup",
+    "ingredients": [
+      "cabbage",
+      "carrot",
+      "onion",
+      "tomato",
+      "celery",
+      "chicken broth"
+    ],
+    "calories": 150,
+    "protein": 6,
+    "carbs": 28,
+    "fat": 2,
+    "cost": 1.5,
+    "prep_time": 35,
+    "tags": "soup vegetarian healthy budget low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Breakfast Burrito",
+    "ingredients": [
+      "tortillas",
+      "eggs",
+      "cheese",
+      "bacon",
+      "bell pepper",
+      "salsa"
+    ],
+    "calories": 520,
+    "protein": 28,
+    "carbs": 38,
+    "fat": 30,
+    "cost": 2.62,
+    "prep_time": 15,
+    "tags": "breakfast high-protein",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Mediterranean Salad",
+    "ingredients": [
+      "lettuce",
+      "cucumber",
+      "tomato",
+      "olives",
+      "feta cheese",
+      "olive oil"
+    ],
+    "calories": 280,
+    "protein": 10,
+    "carbs": 18,
+    "fat": 20,
+    "cost": 2.62,
+    "prep_time": 15,
+    "tags": "vegetarian healthy lunch low-carb",
+    "meal_type": "lunch"
+  },
+  {
+    "name": "Beef Kebabs",
+    "ingredients": [
+      "beef",
+      "bell pepper",
+      "onion",
+      "tomato",
+      "olive oil",
+      "rice"
+    ],
+    "calories": 520,
+    "protein": 38,
+    "carbs": 42,
+    "fat": 22,
+    "cost": 4.5,
+    "prep_time": 35,
+    "tags": "middle-eastern dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Spinach Omelette",
+    "ingredients": [
+      "eggs",
+      "spinach",
+      "cheese",
+      "onion",
+      "butter"
+    ],
+    "calories": 340,
+    "protein": 22,
+    "carbs": 6,
+    "fat": 26,
+    "cost": 1.88,
+    "prep_time": 12,
+    "tags": "breakfast quick low-carb high-protein",
+    "meal_type": "breakfast"
+  },
+  {
+    "name": "Vegetable Pasta",
+    "ingredients": [
+      "pasta",
+      "zucchini",
+      "tomato",
+      "bell pepper",
+      "onion",
+      "olive oil"
+    ],
+    "calories": 420,
+    "protein": 12,
+    "carbs": 62,
+    "fat": 14,
+    "cost": 2.25,
+    "prep_time": 25,
+    "tags": "italian vegetarian dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Chicken Satay",
+    "ingredients": [
+      "chicken breast",
+      "peanut butter",
+      "soy sauce",
+      "garlic",
+      "rice",
+      "cucumber"
+    ],
+    "calories": 520,
+    "protein": 42,
+    "carbs": 45,
+    "fat": 22,
+    "cost": 3.6,
+    "prep_time": 30,
+    "tags": "asian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Mediterranean Lentil Soup",
+    "ingredients": [
+      "lentils",
+      "tomato",
+      "carrot",
+      "onion",
+      "garlic",
+      "olive oil"
+    ],
+    "calories": 320,
+    "protein": 18,
+    "carbs": 48,
+    "fat": 6,
+    "cost": 1.65,
+    "prep_time": 35,
+    "tags": "vegetarian soup healthy budget",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Honey Garlic Salmon",
+    "ingredients": [
+      "salmon",
+      "honey",
+      "garlic",
+      "soy sauce",
+      "broccoli",
+      "rice"
+    ],
+    "calories": 580,
+    "protein": 45,
+    "carbs": 52,
+    "fat": 22,
+    "cost": 6.38,
+    "prep_time": 25,
+    "tags": "fish dinner high-protein healthy",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Turkey Meatballs",
+    "ingredients": [
+      "turkey",
+      "breadcrumbs",
+      "eggs",
+      "parmesan",
+      "tomato",
+      "pasta"
+    ],
+    "calories": 550,
+    "protein": 40,
+    "carbs": 55,
+    "fat": 18,
+    "cost": 4.12,
+    "prep_time": 40,
+    "tags": "italian dinner high-protein",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Black Bean Tacos",
+    "ingredients": [
+      "black beans",
+      "tortillas",
+      "cheese",
+      "salsa",
+      "lettuce",
+      "sour cream"
+    ],
+    "calories": 420,
+    "protein": 16,
+    "carbs": 55,
+    "fat": 16,
+    "cost": 2.25,
+    "prep_time": 15,
+    "tags": "mexican vegetarian quick dinner",
+    "meal_type": "dinner"
+  },
+  {
+    "name": "Mushroom Risotto",
+    "ingredients": [
+      "rice",
+      "mushrooms",
+      "parmesan",
+      "onion",
+      "butter",
+      "white wine"
+    ],
+    "calories": 480,
+    "protein": 14,
+    "carbs": 62,
+    "fat": 18,
+    "cost": 3.15,
+    "prep_time": 40,
+    "tags": "italian vegetarian dinner",
+    "meal_type": "dinner"
+  }
+]
