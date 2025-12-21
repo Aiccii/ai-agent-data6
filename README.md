@@ -241,11 +241,10 @@ API documentation available at:
 
 | Profile ID | Target Audience | Daily Calories | Weekly Budget | Key Features |
 |------------|-----------------|----------------|---------------|--------------|
-| `student_budget` | Students | 2000 kcal | 35 EUR | Quick, cheap meals |
-| `fitness_enthusiast` | Athletes | 2500 kcal | 70 EUR | High protein |
-| `vegetarian_single` | Vegetarians | 1800 kcal | 50 EUR | No meat |
-| `weight_loss` | Dieters | 1500 kcal | 60 EUR | Low calorie |
-| `family_of_four` | Families | 2000 kcal | 150 EUR | 4 servings |
+| `student_budget` | Students | 2000 kcal | 50 EUR        | Quick, cheap meals |
+| `fitness_enthusiast` | Athletes | 2500 kcal | 110 EUR       | High protein |
+| `vegetarian_single` | Vegetarians | 1800 kcal | 65 EUR        | No meat |
+| `weight_loss` | Dieters | 1500 kcal | 70 EUR        | Low calorie |
 
 ---
 
