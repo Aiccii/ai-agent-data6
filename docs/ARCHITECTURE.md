@@ -12,7 +12,7 @@ This is a multi-agent AI system for personalized meal planning and nutrition opt
 │                     (src/api/main.py)                           │
 ├─────────────────────────────────────────────────────────────────┤
 │                         API Routes                              │
-│  /plan  /plan/natural  /plan/profile  /profiles  /health        │
+│  /plan  /plan/natural  /plan/profile  /profiles/suggest  /health│
 ├─────────────────────────────────────────────────────────────────┤
 │                        MainAgent                                │
 │                  (Orchestration Layer)                          │
@@ -210,10 +210,11 @@ Methods for ingredient pricing:
 | `/api/plan/natural` | POST | Create meal plan from natural language |
 | `/api/plan/profile` | POST | Create meal plan using predefined profile |
 | `/api/profiles` | GET | List available user profiles |
+| `/api/profiles/suggest` | POST | Get profile suggestions (asks user to choose) |
 | `/api/ingredient/{name}` | GET | Get ingredient price information |
 | `/api/recipe/cost` | POST | Calculate recipe cost from ingredients |
 | `/api/health` | GET | Health check endpoint |
-| `/api/metrics` | GET | Prometheus metrics endpoint |
+| `/metrics` | GET | Prometheus metrics endpoint |
 
 ## User Profiles
 
@@ -221,11 +222,13 @@ The system includes five predefined profiles:
 
 | Profile ID | Target Audience | Calories | Budget | Key Features |
 |------------|-----------------|----------|--------|--------------|
-| student_budget | Students | 2000 | 35 EUR | Quick, cheap meals |
-| fitness_enthusiast | Athletes | 2500 | 70 EUR | High protein |
-| vegetarian_single | Vegetarians | 1800 | 50 EUR | No meat |
-| weight_loss | Dieters | 1500 | 60 EUR | Low calorie |
-| family_of_four | Families | 2000 | 150 EUR | 4 servings |
+| common_person | General (default) | 2000 | 80 EUR | Balanced, healthy, variety |
+| student_budget | Students | 2000 | 50 EUR | Quick, cheap meals |
+| fitness_enthusiast | Athletes | 2800 | 110 EUR | High protein |
+| vegetarian_single | Vegetarians | 1800 | 65 EUR | No meat |
+| weight_loss | Dieters | 1500 | 70 EUR | Low calorie, low carb |
+
+**Note:** The `common_person` profile is used as the default when no specific profile matches a natural language request.
 
 ## Prompt Versioning
 
