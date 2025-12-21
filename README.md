@@ -1,102 +1,406 @@
-# Multi-Agent Recipe and Meal Planner
+# AI Meal Planning Agent
 
-A sophisticated AI-powered meal planning system that uses multiple specialized agents to create personalized meal plans considering nutrition, preferences, budget, and cooking time. Features real-time price scraping from Belgian supermarkets (Delhaize, Colruyt, Albert Heijn, Carrefour).
+**Authors:** Yassine Aichi & Ionut Diaconu
+
+A multi-agent AI system for personalized meal planning and nutrition optimization, built with Google's Gemini API and a modular pipeline architecture.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+- [API Endpoints](#api-endpoints)
+- [User Profiles](#user-profiles)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Monitoring](#monitoring)
+- [Project Structure](#project-structure)
+
+---
+
+## Overview
+
+This project implements an intelligent meal planning system that generates personalized weekly meal plans based on nutritional goals, budget constraints, and dietary preferences. The system uses a multi-agent architecture where specialized AI agents collaborate to evaluate, select, and schedule meals.
+
+### Key Highlights
+
+- **Multi-Agent Pipeline**: Four specialized agents work together (Nutritionist, Budget, Curator, Scheduler)
+- **Real-Time Pricing**: Scrapes prices from Belgian supermarkets (Carrefour, Colruyt, Albert Heijn, Delhaize)
+- **Natural Language Input**: Accepts both structured requests and conversational input
+- **Predefined Profiles**: Ready-to-use profiles for students, athletes, families, and more
+- **Full Observability**: Prometheus metrics, structured logging, and distributed tracing
+
+---
 
 ## Features
 
-- 🧠 **Multi-Agent System**: 4 specialized agents (Nutritionist, Budget, Curator, Scheduler)
-- 💰 **Real-Time Pricing**: Scrapes prices from Belgian supermarkets for accurate budget calculations
-- 🛒 **Smart Shopping Lists**: Store-specific shopping lists with price comparisons
-- 📊 **RAG Integration**: ChromaDB for intelligent recipe retrieval
-- 🎯 **Constraint Optimization**: Balances nutrition, budget, and preferences
-- 🐳 **Docker Ready**: Full containerization with Docker Compose
+### Multi-Agent System
 
-## Getting started
+| Agent | Responsibility |
+|-------|----------------|
+| **NutritionistAgent** | Evaluates meals for calorie balance, protein content, and macro distribution |
+| **BudgetAgent** | Scores meals against weekly budget constraints with household size scaling |
+| **RecipeCuratorAgent** | Uses LLM to intelligently select optimal meals based on combined scores |
+| **SchedulerAgent** | Builds weekly meal plans and generates consolidated shopping lists |
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Nutrition Evaluation
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Calorie range optimization (400-700 kcal per meal)
+- Protein content validation (minimum 25g per meal)
+- Carbohydrate and fat limit checks
+- Overall nutritional balance scoring (0.0 - 1.0)
 
-## Add your files
+### Budget Management
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- Weekly budget allocation to daily limits
+- Real-time ingredient pricing from supermarkets
+- Household size scaling for cost calculations
+- Cost-to-budget ratio scoring
+
+
+### Recipe Selection
+
+- Weighted scoring: Nutrition (40%) + Budget (60%)
+- LLM-powered intelligent selection based on user preferences
+- Automatic fallback to tool-based selection if LLM fails
+- Dietary restriction and allergy filtering
+
+### Weekly Scheduling
+
+- 7-day meal distribution
+- Breakfast, lunch, and dinner slot assignment
+- Consolidated shopping list generation
+- Total weekly cost calculation
+
+### Input Methods
+
+1. **Structured Request** - Explicit parameters (calories, budget, preferences)
+2. **Natural Language** - Conversational input matched to profiles
+3. **Profile-Based** - Predefined user profiles for quick planning
+
+---
+
+## Architecture
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/Aic7i/data6-ai-agent-project.git
-git branch -M main
-git push -uf origin main
+┌─────────────────────────────────────────────────────────────────┐
+│                        FastAPI Server                           │
+├─────────────────────────────────────────────────────────────────┤
+│                         API Routes                              │
+│  /plan  /plan/natural  /plan/profile  /profiles  /health        │
+├─────────────────────────────────────────────────────────────────┤
+│                        MainAgent                                │
+│                  (Orchestration Layer)                          │
+├─────────────────────────────────────────────────────────────────┤
+│                    Agent Pipeline                               │
+│  ┌──────────────┐  ┌──────────────┐                             │
+│  │ Nutritionist │  │    Budget    │  (Parallel Evaluation)      │
+│  │    Agent     │  │    Agent     │                             │
+│  └──────────────┘  └──────────────┘                             │
+│          │                │                                     │
+│          └───────┬────────┘                                     │
+│                  ▼                                              │
+│         ┌──────────────┐                                        │
+│         │   Curator    │  (LLM-based Selection)                 │
+│         │    Agent     │                                        │
+│         └──────────────┘                                        │
+│                  │                                              │
+│                  ▼                                              │
+│         ┌──────────────┐                                        │
+│         │  Scheduler   │  (Weekly Plan Generation)              │
+│         │    Agent     │                                        │
+│         └──────────────┘                                        │
+├─────────────────────────────────────────────────────────────────┤
+│                     Supporting Services                         │
+│  ┌────────────┐  ┌────────────┐  ┌────────────┐                 │
+│  │    RAG     │  │   Price    │  │  Logging   │                 │
+│  │   System   │  │  Service   │  │  Metrics   │                 │
+│  └────────────┘  └────────────┘  └────────────┘                 │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/Aic7i/data6-ai-agent-project/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+### Prerequisites
+
+- Python 3.11+
+- Docker & Docker Compose (for deployment)
+- Google Gemini API key
+
+### Setup
+
+1. **Create virtual environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # Linux/Mac
+   # or
+   .\venv\Scripts\activate   # Windows
+   ```
+
+2. **Install dependencies**
+   ```bash
+   # Production only
+   pip install -r requirements.txt
+
+   # Development (includes testing & linting)
+   pip install -r requirements-dev.txt
+   ```
+
+3. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your API keys
+   ```
+
+   Required variables:
+   ```
+   GEMINI_API_KEY=your_gemini_api_key
+   DATABASE_URL=postgresql://user:pass@localhost/db
+   ```
+
+   Optional variables:
+   ```
+   REDIS_URL=redis://localhost:6379
+   LOG_LEVEL=INFO
+   ENABLE_METRICS=true
+   ```
+
+---
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Run the API Server
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+python src/api/main.py
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The server starts at `http://localhost:8000`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Example Requests
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+**Structured Request:**
+```bash
+curl -X POST http://localhost:8000/api/plan \
+  -H "Content-Type: application/json" \
+  -d '{
+    "daily_calories": 2000,
+    "weekly_budget": 50,
+    "household_size": 1,
+    "dietary_restrictions": ["vegetarian"],
+    "preferences": ["quick meals", "high protein"]
+  }'
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+**Natural Language:**
+```bash
+curl -X POST http://localhost:8000/api/plan/natural \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "I am a student with a tight budget, need quick healthy meals"
+  }'
+```
+
+**Profile-Based:**
+```bash
+curl -X POST http://localhost:8000/api/plan/profile \
+  -H "Content-Type: application/json" \
+  -d '{
+    "profile_id": "student_budget"
+  }'
+```
+
+---
+
+## API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/plan` | POST | Create meal plan from structured request |
+| `/api/plan/natural` | POST | Create meal plan from natural language |
+| `/api/plan/profile` | POST | Create meal plan using predefined profile |
+| `/api/profiles` | GET | List available user profiles |
+| `/api/ingredient/{name}` | GET | Get ingredient price information |
+| `/api/recipe/cost` | POST | Calculate recipe cost from ingredients |
+| `/api/health` | GET | Health check endpoint |
+| `/metrics` | GET | Prometheus metrics endpoint |
+
+API documentation available at:
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+
+---
+
+## User Profiles
+
+| Profile ID | Target Audience | Daily Calories | Weekly Budget | Key Features |
+|------------|-----------------|----------------|---------------|--------------|
+| `student_budget` | Students | 2000 kcal | 35 EUR | Quick, cheap meals |
+| `fitness_enthusiast` | Athletes | 2500 kcal | 70 EUR | High protein |
+| `vegetarian_single` | Vegetarians | 1800 kcal | 50 EUR | No meat |
+| `weight_loss` | Dieters | 1500 kcal | 60 EUR | Low calorie |
+| `family_of_four` | Families | 2000 kcal | 150 EUR | 4 servings |
+
+---
+
+## Testing
+
+```bash
+# Run all tests
+pytest tests/
+
+# Unit tests only (fast, no API calls)
+pytest tests/unit/
+
+# Integration tests (requires app running)
+pytest tests/integration/
+
+# End-to-end tests (requires real Gemini API key)
+pytest -m e2e
+
+# With coverage report
+pytest --cov=src tests/
+```
+
+### Test Structure
+
+```
+tests/
+├── unit/                  # Unit tests for individual components
+│   ├── test_agent.py     # Agent core tests
+│   └── test_tools.py     # Tool class tests
+├── integration/           # Integration tests
+│   └── test_api.py       # API endpoint tests
+└── e2e/                   # End-to-end tests
+    └── test_full_flow.py # Full pipeline tests
+```
+
+---
+
+## Deployment
+
+### Docker Compose (Recommended)
+
+```bash
+# Start all services
+docker-compose up -d
+
+# View logs
+docker-compose logs -f agent
+
+# Stop services
+docker-compose down
+```
+
+Services started:
+- **Agent API** - Port 8000
+- **PostgreSQL** - Port 5432
+- **Redis** - Port 6379
+- **Prometheus** - Port 9090
+- **Grafana** - Port 3000
+
+### Docker Only
+
+```bash
+# Build image
+docker build -t meal-planner-agent .
+
+# Run container
+docker run -p 8000:8000 --env-file .env meal-planner-agent
+```
+
+---
+
+## Monitoring
+
+### Prometheus Metrics
+
+Available at `/metrics`:
+- `agent_requests_total` - Total requests by status and agent type
+- `agent_duration_seconds` - Request duration histogram
+- `agent_tokens_total` - Token usage by type and model
+- `agent_cost_dollars` - API cost tracking
+- `agent_active_requests` - Concurrent request gauge
+- `llm_calls_total` - LLM API call counter
+- `tool_calls_total` - Tool invocation counter
+
+### Grafana Dashboards
+
+Pre-configured dashboard at `deployment/grafana/dashboards/meal-planner.json`
+
+Access Grafana at `http://localhost:3000` (default credentials: admin/admin)
+
+### Structured Logging
+
+JSON-formatted logs with:
+- Agent lifecycle events (started, step, completed, failed)
+- LLM call tracking
+- Tool invocation logging
+- Request tracing
+
+---
+
+## Project Structure
+
+```
+src/
+├── agent/                  # Multi-agent system
+│   ├── core.py            # BaseAgent class and LLM utilities
+│   ├── main_agent.py      # MainAgent orchestrator
+│   ├── nutrition_agent.py # Nutritional evaluation
+│   ├── budget_agent.py    # Budget constraint handling
+│   ├── curator_agent.py   # Recipe selection with LLM
+│   ├── scheduler_agent.py # Weekly schedule building
+│   ├── tools.py           # Tool classes for agents
+│   └── prompts.py         # Version-controlled prompts
+├── api/                    # REST API layer
+│   ├── main.py            # FastAPI application
+│   ├── routes.py          # API endpoints
+│   └── models.py          # Pydantic request/response models
+├── scrapers/               # Price data collection
+│   ├── base_scraper.py    # Abstract scraper interface
+│   ├── ah_scraper.py      # Albert Heijn scraper
+│   ├── colruyt_scraper.py # Colruyt scraper
+│   ├── carrefour_scraper.py # Carrefour scraper
+│   ├── delhaize_scraper.py # Delhaize scraper
+│   └── price_service.py   # Price aggregation service
+├── rag/                    # Recipe retrieval system
+│   └── retriever.py       # RAG implementation
+├── monitoring/             # Observability
+│   ├── logging.py         # Structured logging
+│   ├── metrics.py         # Prometheus metrics
+│   └── tracer.py          # Distributed tracing
+└── utils/                  # Shared utilities
+    └── config.py          # Configuration management
+```
+
+---
+
+## Technologies Used
+
+- **LLM Backend**: Google Gemini API
+- **Web Framework**: FastAPI + Uvicorn
+- **Data Validation**: Pydantic
+- **Database**: PostgreSQL + SQLAlchemy
+- **Caching**: Redis
+- **Vector Store**: ChromaDB (for RAG)
+- **Web Scraping**: Selenium + BeautifulSoup
+- **Monitoring**: Prometheus + Grafana
+- **Logging**: Structlog
+- **Containerization**: Docker + Docker Compose
+
+---
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project was developed as part of the Data 6 course at Karel de Grote University College.
+
+---
+
+**Authors:** Yassine Aichi & Ionut Diaconu

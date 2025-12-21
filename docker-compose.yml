@@ -6,7 +6,7 @@ services:
     environment:
       - GEMINI_API_KEY=${GEMINI_API_KEY}
       - REDIS_URL=redis://cache:6379
-      - DATABASE_URL=postgresql://agent:secret@postgres:5432/agent_db
+      - DATABASE_URL=postgresql://agent:${POSTGRES_PASSWORD:-secret}@postgres:5432/agent_db
       - LOG_LEVEL=INFO
       - PYTHONPATH=/app/src
       # Database seeding: "always", "never", or "if-empty" (default)
@@ -44,7 +44,7 @@ services:
     environment:
       - POSTGRES_DB=agent_db
       - POSTGRES_USER=agent
-      - POSTGRES_PASSWORD=secret
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secret}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -79,7 +79,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
       - GF_USERS_ALLOW_SIGN_UP=false
     volumes:
       - grafana_data:/var/lib/grafana

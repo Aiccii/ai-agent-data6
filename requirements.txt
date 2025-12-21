@@ -2,44 +2,31 @@
 google-genai==1.0.0
 
 # Data validation
-pydantic==2.12.5
-pydantic-settings>=2.0.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
 
 # Vector DB / RAG
-chromadb>=0.5.0
+chromadb==0.5.23
 
 # Web framework
-fastapi==0.109.0
-uvicorn==0.27.0
-httpx>=0.25.0
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
 
 # Environment
-python-dotenv>=1.0.0
+python-dotenv==1.0.1
 
 # Monitoring & Logging
-prometheus-client>=0.19.0
-structlog>=24.1.0
-
-# Testing
-pytest>=7.4.0
-pytest-cov>=4.1.0
-pytest-asyncio>=0.21.0
-
-# Code quality
-black>=24.0.0
-flake8>=7.0.0
-mypy>=1.8.0
-
-# Security scanning (dev only)
-# trivy - installed separately
+prometheus-client==0.21.1
+structlog==24.4.0
 
 # Database
-sqlalchemy>=2.0.0
-psycopg2-binary>=2.9.0
-redis>=5.0.0
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+redis==5.2.1
 
 # Web scraping
-selenium>=4.15.0
-beautifulsoup4>=4.12.0
-requests>=2.31.0
-webdriver-manager>=4.0.0
+selenium==4.27.1
+beautifulsoup4==4.12.3
+requests==2.32.3
+webdriver-manager==4.0.2
