@@ -14,30 +14,27 @@ class RecipeRAG:
 
         for i, recipe in enumerate(recipes):
             # Create searchable document text
-            ingredients_str = ', '.join(recipe.get('ingredients', []))
-            tags_str = ', '.join(recipe['tags']) if isinstance(recipe.get('tags'), list) else recipe.get('tags', '')
+            ingredients_str = ", ".join(recipe.get("ingredients", []))
+            tags_str = (
+                ", ".join(recipe["tags"])
+                if isinstance(recipe.get("tags"), list)
+                else recipe.get("tags", "")
+            )
             doc = f"{recipe['name']}. Ingredients: {ingredients_str}. {tags_str}"
 
             # Convert lists to strings for ChromaDB metadata
             metadata = {}
             for key, value in recipe.items():
                 if isinstance(value, list):
-                    metadata[key] = ', '.join(str(v) for v in value)
+                    metadata[key] = ", ".join(str(v) for v in value)
                 else:
                     metadata[key] = value
 
-            self.collection.add(
-                documents=[doc],
-                ids=[str(i)],
-                metadatas=[metadata]
-            )
+            self.collection.add(documents=[doc], ids=[str(i)], metadatas=[metadata])
 
     def search(self, query: str, top_k: int = 10) -> list:
         """Search for recipes matching the query."""
-        results = self.collection.query(
-            query_texts=[query],
-            n_results=top_k
-        )
+        results = self.collection.query(query_texts=[query], n_results=top_k)
         return results["metadatas"][0] if results["metadatas"] else []
 
     def get_all(self) -> list:

@@ -1,4 +1,5 @@
 """Monitoring module for MLOps"""
+
 from src.monitoring.tracer import AgentTracer, AgentTrace, ExecutionStep
 from src.monitoring.metrics import (
     MetricsCollector,
@@ -6,7 +7,7 @@ from src.monitoring.metrics import (
     track_llm_call,
     track_tool_call,
     get_metrics,
-    get_metrics_content_type
+    get_metrics_content_type,
 )
 
 __all__ = [
@@ -18,5 +19,5 @@ __all__ = [
     "track_llm_call",
     "track_tool_call",
     "get_metrics",
-    "get_metrics_content_type"
+    "get_metrics_content_type",
 ]

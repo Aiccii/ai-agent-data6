@@ -24,9 +24,11 @@ class NutritionistAgent(BaseAgent):
             protein_min=protein_min,
             carbs_max=carbs_max if carbs_max else "No limit",
             fat_max=fat_max if fat_max else "No limit",
-            dietary_restrictions=", ".join(dietary_restrictions) if dietary_restrictions else "None",
+            dietary_restrictions=(
+                ", ".join(dietary_restrictions) if dietary_restrictions else "None"
+            ),
             preferences=preferences,
-            recipes=self.format_recipes(recipes)
+            recipes=self.format_recipes(recipes),
         )
 
         # Call LLM for evaluation
@@ -41,7 +43,7 @@ class NutritionistAgent(BaseAgent):
                     target_calories=target_calories,
                     protein_min=protein_min,
                     carbs_max=carbs_max,
-                    fat_max=fat_max
+                    fat_max=fat_max,
                 )
                 result[r["name"]] = score
 

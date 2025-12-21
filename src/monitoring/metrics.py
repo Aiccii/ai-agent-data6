@@ -1,4 +1,5 @@
 """Prometheus Metrics for AI Agent Monitoring"""
+
 from dataclasses import dataclass
 from typing import List, Optional
 from functools import wraps
@@ -8,68 +9,69 @@ import statistics
 # Try to import prometheus_client, provide fallback if not installed
 try:
     from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
+
     PROMETHEUS_AVAILABLE = True
 except ImportError:
     PROMETHEUS_AVAILABLE = False
+
     # Fallback stubs
     class Counter:
-        def __init__(self, *args, **kwargs): pass
-        def labels(self, **kwargs): return self
-        def inc(self, amount=1): pass
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def labels(self, **kwargs):
+            return self
+
+        def inc(self, amount=1):
+            pass
+
     class Histogram:
-        def __init__(self, *args, **kwargs): pass
-        def labels(self, **kwargs): return self
-        def observe(self, value): pass
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def labels(self, **kwargs):
+            return self
+
+        def observe(self, value):
+            pass
+
     class Gauge:
-        def __init__(self, *args, **kwargs): pass
-        def inc(self): pass
-        def dec(self): pass
-    def generate_latest(): return b""
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def inc(self):
+            pass
+
+        def dec(self):
+            pass
+
+    def generate_latest():
+        return b""
+
     CONTENT_TYPE_LATEST = "text/plain"
 
 
 # Define metrics
 agent_requests_total = Counter(
-    'agent_requests_total',
-    'Total number of agent requests',
-    ['status', 'agent_type']
+    "agent_requests_total", "Total number of agent requests", ["status", "agent_type"]
 )
 
 agent_duration_seconds = Histogram(
-    'agent_duration_seconds',
-    'Agent execution duration in seconds',
-    ['agent_type'],
-    buckets=[0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0, 120.0]
+    "agent_duration_seconds",
+    "Agent execution duration in seconds",
+    ["agent_type"],
+    buckets=[0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0, 120.0],
 )
 
-agent_tokens_total = Counter(
-    'agent_tokens_total',
-    'Total tokens consumed',
-    ['type', 'model']
-)
+agent_tokens_total = Counter("agent_tokens_total", "Total tokens consumed", ["type", "model"])
 
-agent_cost_dollars = Counter(
-    'agent_cost_dollars_total',
-    'Total cost in dollars',
-    ['model']
-)
+agent_cost_dollars = Counter("agent_cost_dollars_total", "Total cost in dollars", ["model"])
 
-agent_active_requests = Gauge(
-    'agent_active_requests',
-    'Number of currently active agent requests'
-)
+agent_active_requests = Gauge("agent_active_requests", "Number of currently active agent requests")
 
-llm_calls_total = Counter(
-    'llm_calls_total',
-    'Total LLM API calls',
-    ['model', 'status']
-)
+llm_calls_total = Counter("llm_calls_total", "Total LLM API calls", ["model", "status"])
 
-tool_calls_total = Counter(
-    'tool_calls_total',
-    'Total tool invocations',
-    ['tool_name', 'status']
-)
+tool_calls_total = Counter("tool_calls_total", "Total tool invocations", ["tool_name", "status"])
 
 
 # Gemini pricing (per 1M tokens)
@@ -90,25 +92,26 @@ def calculate_cost(prompt_tokens: int, completion_tokens: int, model: str) -> fl
 
 def track_llm_call(model: str, prompt_tokens: int, completion_tokens: int, success: bool = True):
     """Track LLM API call metrics"""
-    status = 'success' if success else 'error'
+    status = "success" if success else "error"
     llm_calls_total.labels(model=model, status=status).inc()
 
     if success:
-        agent_tokens_total.labels(type='input', model=model).inc(prompt_tokens)
-        agent_tokens_total.labels(type='output', model=model).inc(completion_tokens)
+        agent_tokens_total.labels(type="input", model=model).inc(prompt_tokens)
+        agent_tokens_total.labels(type="output", model=model).inc(completion_tokens)
         cost = calculate_cost(prompt_tokens, completion_tokens, model)
         agent_cost_dollars.labels(model=model).inc(cost)
 
 
 def track_tool_call(tool_name: str, success: bool = True):
     """Track tool invocation"""
-    status = 'success' if success else 'error'
+    status = "success" if success else "error"
     tool_calls_total.labels(tool_name=tool_name, status=status).inc()
 
 
 @dataclass
 class AgentMetrics:
     """Custom metrics collector for agent runs"""
+
     total_duration_ms: float
     step_durations_ms: List[float]
     total_tokens: int
@@ -142,7 +145,7 @@ class AgentMetrics:
             "tokens_per_second": round(self.tokens_per_second, 2),
             "tool_calls": self.tool_calls,
             "iterations": self.iterations,
-            "success": self.success
+            "success": self.success,
         }
 
 
@@ -189,7 +192,7 @@ class MetricsCollector:
             iterations=len(step_durations),
             success=success,
             error_type=type(error).__name__ if error else None,
-            model=self.model
+            model=self.model,
         )
 
 

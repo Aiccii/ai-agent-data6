@@ -27,7 +27,7 @@ class BudgetAgent(BaseAgent):
             meals_per_day=meals_per_day,
             per_meal_budget=per_meal_budget,
             preferences=preferences,
-            recipes=self.format_recipes(recipes)
+            recipes=self.format_recipes(recipes),
         )
 
         # Call LLM for evaluation
@@ -41,7 +41,7 @@ class BudgetAgent(BaseAgent):
                     r,
                     weekly_budget=weekly_budget,
                     household_size=household_size,
-                    meals_per_day=meals_per_day
+                    meals_per_day=meals_per_day,
                 )
                 result[r["name"]] = score
 

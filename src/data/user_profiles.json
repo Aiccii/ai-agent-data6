@@ -1,5 +1,21 @@
 [
   {
+    "id": "common_person",
+    "name": "Common Person",
+    "description": "General balanced diet for everyday healthy eating with moderate budget",
+    "calories_target": 2000,
+    "protein_min": 50,
+    "carbs_max": null,
+    "fat_max": null,
+    "budget_weekly": 80.00,
+    "dietary_restrictions": [],
+    "allergies": [],
+    "max_prep_time": 40,
+    "household_size": 1,
+    "meals_per_day": 3,
+    "goals": ["balanced", "healthy", "variety"]
+  },
+  {
     "id": "student_budget",
     "name": "Budget Student",
     "description": "University student on a tight budget with limited cooking time",

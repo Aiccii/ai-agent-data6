@@ -1,8 +1,4 @@
-from src.agent.core import (
-    BaseAgent,
-    llm,
-    llm_json
-)
+from src.agent.core import BaseAgent, llm, llm_json
 
 from src.agent.tools import (
     NutritionTools,
@@ -19,7 +15,7 @@ from src.agent.profile_matcher import (
     get_profile_by_id,
     match_profile,
     profile_to_request,
-    process_user_input
+    process_user_input,
 )
 
 from src.agent.main_agent import MainAgent

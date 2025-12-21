@@ -6,21 +6,20 @@ PROMPTS = {
             "nutritionist": "You are a Nutritionist Agent. Evaluate meals for calorie and macro balance.",
             "budget": "You are a Budget Agent. Evaluate meals against budget constraints.",
             "curator": "You are a Recipe Curator Agent. Select the best meals based on scores.",
-            "scheduler": "You are a Scheduler Agent. Build a weekly meal plan and shopping list."
+            "scheduler": "You are a Scheduler Agent. Build a weekly meal plan and shopping list.",
         },
-        "created": "03-12-2025"
+        "created": "03-12-2025",
     },
     "v1.1": {
         "system": {
             "nutritionist": "You are a Nutritionist Agent. Think step-by-step about calories and macros.",
             "budget": "You are a Budget Agent. Think step-by-step about cost optimization.",
             "curator": "You are a Recipe Curator Agent. Think step-by-step for best meal selection.",
-            "scheduler": "You are a Scheduler Agent. Think step-by-step to plan weekly meals."
+            "scheduler": "You are a Scheduler Agent. Think step-by-step to plan weekly meals.",
         },
-        "created": "07-12-2025"
-    }
+        "created": "07-12-2025",
+    },
 }
-
 
 
 NUTRITIONIST_RAG_PROMPTS = {
@@ -49,7 +48,7 @@ Consider:
 Return ONLY valid JSON like:
 {{"recipe_name": {{"score": 0.85, "reason": "Good protein, moderate calories"}}, ...}}
 """,
-        "created": "08-12-2025"
+        "created": "08-12-2025",
     }
 }
 
@@ -79,7 +78,7 @@ Consider:
 Return ONLY valid JSON like:
 {{"recipe_name": {{"score": 0.9, "cost": 4.50, "reason": "Affordable and filling"}}, ...}}
 """,
-        "created": "08-12-2025"
+        "created": "08-12-2025",
     }
 }
 
@@ -119,7 +118,7 @@ IMPORTANT:
 Return ONLY valid JSON like:
 {{"selected_meals": ["meal1", "meal2", "meal3", ...], "reasoning": "..."}}
 """,
-        "created": "08-12-2025"
+        "created": "08-12-2025",
     }
 }
 
@@ -159,10 +158,9 @@ Return ONLY valid JSON like:
   "shopping_list": [{{"item": "chicken breast", "quantity": "500g"}}, ...]
 }}
 """,
-        "created": "08-12-2025"
+        "created": "08-12-2025",
     }
 }
-
 
 
 def get_prompt(version="latest"):

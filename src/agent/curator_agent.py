@@ -18,14 +18,16 @@ class RecipeCuratorAgent(BaseAgent):
         # Build RAG augmented prompt with profile constraints
         prompt = self.rag_prompt_template.format(
             profile_name=profile_name,
-            dietary_restrictions=", ".join(dietary_restrictions) if dietary_restrictions else "None",
+            dietary_restrictions=(
+                ", ".join(dietary_restrictions) if dietary_restrictions else "None"
+            ),
             goals=", ".join(goals) if goals else "General healthy eating",
             max_prep_time=max_prep_time,
             household_size=household_size,
             user_request=str(user_request),
             nutrition_scores=str(nutrition_scores),
             budget_scores=str(budget_scores),
-            recipes=self.format_recipes(recipes)
+            recipes=self.format_recipes(recipes),
         )
 
         # Call LLM for selection
@@ -35,9 +37,7 @@ class RecipeCuratorAgent(BaseAgent):
         if not result or "selected_meals" not in result:
             # Filter by restrictions first
             filtered_recipes = self.tools["recipes"].filter_by_restrictions(
-                recipes,
-                dietary_restrictions=dietary_restrictions,
-                max_prep_time=max_prep_time
+                recipes, dietary_restrictions=dietary_restrictions, max_prep_time=max_prep_time
             )
 
             # Score and sort

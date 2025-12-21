@@ -1,9 +1,18 @@
 """SQLAlchemy models for meal planning database"""
+
 from datetime import datetime
 from typing import List, Optional
 from sqlalchemy import (
-    create_engine, Column, Integer, String, Float, Boolean,
-    DateTime, Text, JSON, ForeignKey
+    create_engine,
+    Column,
+    Integer,
+    String,
+    Float,
+    Boolean,
+    DateTime,
+    Text,
+    JSON,
+    ForeignKey,
 )
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -13,6 +22,7 @@ Base = declarative_base()
 
 class Recipe(Base):
     """Recipe model for storing meal recipes"""
+
     __tablename__ = "recipes"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -42,12 +52,13 @@ class Recipe(Base):
             "cost": self.cost,
             "prep_time": self.prep_time,
             "tags": self.tags,
-            "meal_type": self.meal_type
+            "meal_type": self.meal_type,
         }
 
 
 class UserProfile(Base):
     """User profile model for storing user preferences"""
+
     __tablename__ = "user_profiles"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -87,12 +98,13 @@ class UserProfile(Base):
             "max_prep_time": self.max_prep_time,
             "household_size": self.household_size,
             "meals_per_day": self.meals_per_day,
-            "goals": self.goals
+            "goals": self.goals,
         }
 
 
 class Ingredient(Base):
     """Ingredient model for storing ingredient prices"""
+
     __tablename__ = "ingredients"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -111,12 +123,13 @@ class Ingredient(Base):
             "category": self.category,
             "price_per_gram": self.price_per_gram,
             "typical_serving_grams": self.typical_serving_grams,
-            "unit": self.unit
+            "unit": self.unit,
         }
 
 
 class MealPlan(Base):
     """Meal plan model for storing generated meal plans"""
+
     __tablename__ = "meal_plans"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -142,12 +155,13 @@ class MealPlan(Base):
             "selected_meals": self.selected_meals,
             "nutrition_analysis": self.nutrition_analysis,
             "budget_analysis": self.budget_analysis,
-            "created_at": self.created_at.isoformat() if self.created_at else None
+            "created_at": self.created_at.isoformat() if self.created_at else None,
         }
 
 
 class AgentThought(Base):
     """Model for storing agent thought processes"""
+
     __tablename__ = "agent_thoughts"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -169,7 +183,7 @@ class AgentThought(Base):
             "thought_type": self.thought_type,
             "content": self.content,
             "metadata": self.extra_data,  # return as 'metadata' for API compatibility
-            "created_at": self.created_at.isoformat() if self.created_at else None
+            "created_at": self.created_at.isoformat() if self.created_at else None,
         }
 
 

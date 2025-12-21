@@ -8,11 +8,49 @@ class IngredientPriceCalculator:
 
     # Measurement words to strip from ingredient names
     MEASUREMENTS = {
-        'cup', 'cups', 'tbsp', 'tablespoon', 'tablespoons', 'tsp', 'teaspoon', 'teaspoons',
-        'oz', 'ounce', 'ounces', 'lb', 'lbs', 'pound', 'pounds', 'g', 'gram', 'grams',
-        'kg', 'kilogram', 'ml', 'liter', 'liters', 'l', 'pinch', 'dash', 'handful',
-        'slice', 'slices', 'piece', 'pieces', 'clove', 'cloves', 'sprig', 'sprigs',
-        'bunch', 'bunches', 'can', 'cans', 'jar', 'jars', 'package', 'packages'
+        "cup",
+        "cups",
+        "tbsp",
+        "tablespoon",
+        "tablespoons",
+        "tsp",
+        "teaspoon",
+        "teaspoons",
+        "oz",
+        "ounce",
+        "ounces",
+        "lb",
+        "lbs",
+        "pound",
+        "pounds",
+        "g",
+        "gram",
+        "grams",
+        "kg",
+        "kilogram",
+        "ml",
+        "liter",
+        "liters",
+        "l",
+        "pinch",
+        "dash",
+        "handful",
+        "slice",
+        "slices",
+        "piece",
+        "pieces",
+        "clove",
+        "cloves",
+        "sprig",
+        "sprigs",
+        "bunch",
+        "bunches",
+        "can",
+        "cans",
+        "jar",
+        "jars",
+        "package",
+        "packages",
     }
 
     def __init__(self, ingredients_path: str = "src/data/ingredients.json"):
@@ -22,7 +60,7 @@ class IngredientPriceCalculator:
     def _load_ingredients(self, path: str):
         """Load ingredient price data from JSON file."""
         try:
-            with open(path, 'r') as f:
+            with open(path, "r") as f:
                 data = json.load(f)
                 self.ingredients_data = data.get("ingredients", {})
         except FileNotFoundError:
@@ -37,14 +75,14 @@ class IngredientPriceCalculator:
         cleaned = ingredient.lower().strip()
 
         # Remove numbers (including fractions like 1/2, decimals like 1.5)
-        cleaned = re.sub(r'[\d./]+', '', cleaned)
+        cleaned = re.sub(r"[\d./]+", "", cleaned)
 
         # Remove measurement words
         words = cleaned.split()
         words = [w for w in words if w not in self.MEASUREMENTS]
 
         # Rejoin and clean up extra spaces
-        cleaned = ' '.join(words).strip()
+        cleaned = " ".join(words).strip()
 
         return cleaned
 
@@ -72,7 +110,7 @@ class IngredientPriceCalculator:
             # Try partial matching with cleaned name - prefer shorter/exact matches
             data = None
             best_match = None
-            best_score = float('inf')
+            best_score = float("inf")
 
             for key in self.ingredients_data:
                 # Check if there's a match
@@ -119,7 +157,7 @@ class IngredientPriceCalculator:
                     "amount_grams": grams or 50,  # Lower default portion
                     "cost": (grams or 50) * 0.005,
                     "category": "unknown",
-                    "estimated": True
+                    "estimated": True,
                 }
 
         amount = grams or data.get("typical_serving_grams", 100)
@@ -131,7 +169,7 @@ class IngredientPriceCalculator:
             "amount_grams": amount,
             "cost": round(amount * price_per_gram, 2),
             "category": data.get("category", "unknown"),
-            "estimated": False
+            "estimated": False,
         }
 
     def calculate_recipe_cost(self, ingredients: list, servings: int = 1) -> dict:
@@ -157,14 +195,19 @@ class IngredientPriceCalculator:
             "total_cost": round(total_cost, 2),
             "cost_per_serving": round(total_cost / servings, 2) if servings > 0 else total_cost,
             "ingredient_count": len(ingredients),
-            "breakdown": breakdown
+            "breakdown": breakdown,
         }
 
 
 class NutritionTools:
-    def evaluate(self, recipe: dict, target_calories: int = 2000,
-                 protein_min: int = 50, carbs_max: int = None,
-                 fat_max: int = None) -> dict:
+    def evaluate(
+        self,
+        recipe: dict,
+        target_calories: int = 2000,
+        protein_min: int = 50,
+        carbs_max: int = None,
+        fat_max: int = None,
+    ) -> dict:
         """
         Evaluate recipe nutrition against user profile targets.
 
@@ -207,7 +250,7 @@ class NutritionTools:
                 fat_score = max(0.3, 1.0 - (fat - meal_fat_max) / meal_fat_max)
 
         # Weighted average (heavier on calories and protein)
-        score = (cal_score * 0.35 + protein_score * 0.35 + carbs_score * 0.15 + fat_score * 0.15)
+        score = cal_score * 0.35 + protein_score * 0.35 + carbs_score * 0.15 + fat_score * 0.15
 
         reason = f"Cal: {calories} (target ~{target_calories//3}), Protein: {protein}g"
         return {"score": round(score, 2), "reason": reason}
@@ -229,12 +272,17 @@ class BudgetTools:
         """
         ingredients = recipe.get("ingredients", [])
         if isinstance(ingredients, str):
-            ingredients = [i.strip() for i in ingredients.split(',')]
+            ingredients = [i.strip() for i in ingredients.split(",")]
 
         return self.price_calculator.calculate_recipe_cost(ingredients)
 
-    def evaluate(self, recipe: dict, weekly_budget: float = 50.0,
-                 household_size: int = 1, meals_per_day: int = 3) -> dict:
+    def evaluate(
+        self,
+        recipe: dict,
+        weekly_budget: float = 50.0,
+        household_size: int = 1,
+        meals_per_day: int = 3,
+    ) -> dict:
         """
         Evaluate recipe cost against user budget.
 
@@ -280,13 +328,18 @@ class BudgetTools:
             "score": round(min(score, 1.0), 2),
             "cost": cost,
             "scaled_cost": round(scaled_cost, 2),
-            "reason": f"€{cost}/meal (€{scaled_cost} for {household_size} people)"
+            "reason": f"€{cost}/meal (€{scaled_cost} for {household_size} people)",
         }
 
 
 class RecipeTools:
-    def filter_by_restrictions(self, meals: list, dietary_restrictions: list = None,
-                               allergies: list = None, max_prep_time: int = None) -> list:
+    def filter_by_restrictions(
+        self,
+        meals: list,
+        dietary_restrictions: list = None,
+        allergies: list = None,
+        max_prep_time: int = None,
+    ) -> list:
         """
         Filter meals by dietary restrictions and constraints.
 
@@ -303,12 +356,26 @@ class RecipeTools:
                 restriction = restriction.lower()
                 if restriction == "vegetarian":
                     # Filter out meat-containing recipes by checking tags
-                    filtered = [m for m in filtered
-                                if "vegetarian" in m.get("tags", "").lower()
-                                or not any(meat in m.get("ingredients", [])
-                                           for meat in ["beef", "chicken", "pork", "fish",
-                                                        "salmon", "tuna", "shrimp", "ground beef",
-                                                        "chicken breast", "chicken thigh"])]
+                    filtered = [
+                        m
+                        for m in filtered
+                        if "vegetarian" in m.get("tags", "").lower()
+                        or not any(
+                            meat in m.get("ingredients", [])
+                            for meat in [
+                                "beef",
+                                "chicken",
+                                "pork",
+                                "fish",
+                                "salmon",
+                                "tuna",
+                                "shrimp",
+                                "ground beef",
+                                "chicken breast",
+                                "chicken thigh",
+                            ]
+                        )
+                    ]
                 elif restriction == "low-carb":
                     filtered = [m for m in filtered if m.get("carbs", 100) <= 50]
                 elif restriction == "high-protein":
@@ -317,18 +384,23 @@ class RecipeTools:
         if allergies:
             for allergen in allergies:
                 allergen = allergen.lower()
-                filtered = [m for m in filtered
-                            if allergen not in str(m.get("ingredients", [])).lower()]
+                filtered = [
+                    m for m in filtered if allergen not in str(m.get("ingredients", [])).lower()
+                ]
 
         if max_prep_time:
-            filtered = [m for m in filtered
-                        if m.get("prep_time", 0) <= max_prep_time]
+            filtered = [m for m in filtered if m.get("prep_time", 0) <= max_prep_time]
 
         return filtered
 
-    def select(self, meals: list, preferences: str = "",
-               dietary_restrictions: list = None, max_prep_time: int = None,
-               count: int = 21) -> list:
+    def select(
+        self,
+        meals: list,
+        preferences: str = "",
+        dietary_restrictions: list = None,
+        max_prep_time: int = None,
+        count: int = 21,
+    ) -> list:
         """
         Select meals based on preferences and constraints, ensuring variety across meal types.
 
@@ -341,9 +413,7 @@ class RecipeTools:
         """
         # First filter by restrictions
         filtered = self.filter_by_restrictions(
-            meals,
-            dietary_restrictions=dietary_restrictions,
-            max_prep_time=max_prep_time
+            meals, dietary_restrictions=dietary_restrictions, max_prep_time=max_prep_time
         )
 
         # Group by meal type
@@ -380,8 +450,7 @@ class ScheduleTools:
     def __init__(self, ingredients_path: str = "src/data/ingredients.json"):
         self.price_calculator = IngredientPriceCalculator(ingredients_path)
 
-    def build(self, selected_meals: list, household_size: int = 1,
-              meals_per_day: int = 3) -> dict:
+    def build(self, selected_meals: list, household_size: int = 1, meals_per_day: int = 3) -> dict:
         """
         Build weekly meal schedule and shopping list with variety.
 
@@ -405,7 +474,9 @@ class ScheduleTools:
         # If no meals for a type, use dinner meals as fallback
         for slot in meal_slots:
             if not meals_by_type[slot]:
-                meals_by_type[slot] = meals_by_type["dinner"][:] if meals_by_type["dinner"] else selected_meals[:]
+                meals_by_type[slot] = (
+                    meals_by_type["dinner"][:] if meals_by_type["dinner"] else selected_meals[:]
+                )
 
         weekly_plan = {}
         used_meals = {"breakfast": set(), "lunch": set(), "dinner": set()}
@@ -437,7 +508,7 @@ class ScheduleTools:
         return {
             "weekly_plan": weekly_plan,
             "shopping_list": shopping_list,
-            "shopping_total": round(total_cost, 2)
+            "shopping_total": round(total_cost, 2),
         }
 
     def _pick_varied_meal(self, meals: list, used: set) -> dict:
@@ -460,7 +531,7 @@ class ScheduleTools:
             if isinstance(meal, dict):
                 ingredients = meal.get("ingredients", [])
                 if isinstance(ingredients, str):
-                    ingredients = [i.strip() for i in ingredients.split(',')]
+                    ingredients = [i.strip() for i in ingredients.split(",")]
                 for ing in ingredients:
                     ing_lower = ing.lower()
                     ingredient_counts[ing_lower] = ingredient_counts.get(ing_lower, 0) + 1
@@ -482,28 +553,32 @@ class ScheduleTools:
             total_grams = portion_grams * total_portions
             item_total = cost_per_portion * total_portions
 
-            shopping_list.append({
-                "item": item.title(),
-                "quantity": f"{total_portions}x",
-                "portion_grams": portion_grams,
-                "total_grams": round(total_grams, 0),
-                "cost_per_portion": cost_per_portion,
-                "total_price": round(item_total, 2),
-                "price_per_kg": round(price_per_gram * 1000, 2),
-                "category": price_info.get("category", "other"),
-                "estimated": price_info.get("estimated", False)
-            })
+            shopping_list.append(
+                {
+                    "item": item.title(),
+                    "quantity": f"{total_portions}x",
+                    "portion_grams": portion_grams,
+                    "total_grams": round(total_grams, 0),
+                    "cost_per_portion": cost_per_portion,
+                    "total_price": round(item_total, 2),
+                    "price_per_kg": round(price_per_gram * 1000, 2),
+                    "category": price_info.get("category", "other"),
+                    "estimated": price_info.get("estimated", False),
+                }
+            )
             total_cost += item_total
 
         if not shopping_list:
-            shopping_list = [{
-                "item": "See recipe ingredients",
-                "quantity": "as needed",
-                "portion_grams": 0,
-                "total_grams": 0,
-                "cost_per_portion": 0,
-                "total_price": 0,
-                "category": "other"
-            }]
+            shopping_list = [
+                {
+                    "item": "See recipe ingredients",
+                    "quantity": "as needed",
+                    "portion_grams": 0,
+                    "total_grams": 0,
+                    "cost_per_portion": 0,
+                    "total_price": 0,
+                    "category": "other",
+                }
+            ]
 
         return shopping_list, total_cost

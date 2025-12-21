@@ -1,4 +1,5 @@
 """Scrapers package for Belgian supermarket price scraping."""
+
 from .base_scraper import BaseScraper, Product
 from .price_service import PriceService
 from .delhaize_scraper import DelhaizeScraper
@@ -15,5 +16,3 @@ __all__ = [
     "ColruytScraper",
     "CarrefourScraper",
 ]
-
-

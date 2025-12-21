@@ -1,4 +1,5 @@
 """Thought streaming for agent transparency"""
+
 import uuid
 import time
 from datetime import datetime
@@ -13,16 +14,18 @@ logger = AgentLogger("thought_stream")
 
 class ThoughtType(Enum):
     """Types of agent thoughts"""
-    THINKING = "thinking"      # Agent reasoning
-    ACTION = "action"          # Action being taken
+
+    THINKING = "thinking"  # Agent reasoning
+    ACTION = "action"  # Action being taken
     OBSERVATION = "observation"  # Result of action
-    RESULT = "result"          # Final result
-    ERROR = "error"            # Error occurred
+    RESULT = "result"  # Final result
+    ERROR = "error"  # Error occurred
 
 
 @dataclass
 class Thought:
     """Represents a single agent thought"""
+
     agent_name: str
     thought_type: ThoughtType
     content: str
@@ -39,7 +42,7 @@ class Thought:
             "step": self.step,
             "timestamp": self.timestamp.isoformat(),
             "metadata": self.metadata,
-            "duration_ms": self.duration_ms
+            "duration_ms": self.duration_ms,
         }
 
     def __str__(self) -> str:
@@ -87,7 +90,7 @@ class ThoughtStream:
             session_id=self.session_id,
             agent=thought.agent_name,
             type=thought.thought_type.value,
-            content=thought.content[:100]
+            content=thought.content[:100],
         )
 
         # Persist to database if available
@@ -99,7 +102,7 @@ class ThoughtStream:
                     step=thought.step,
                     thought_type=thought.thought_type.value,
                     content=thought.content,
-                    metadata=thought.metadata
+                    metadata=thought.metadata,
                 )
             except Exception as e:
                 logger.warning("thought_persist_failed", error=str(e))
@@ -111,7 +114,7 @@ class ThoughtStream:
             thought_type=ThoughtType.THINKING,
             content=content,
             step=self.current_step,
-            metadata=metadata
+            metadata=metadata,
         )
         self._add_thought(thought)
         return thought
@@ -123,7 +126,7 @@ class ThoughtStream:
             thought_type=ThoughtType.ACTION,
             content=content,
             step=self.current_step,
-            metadata=metadata
+            metadata=metadata,
         )
         self._add_thought(thought)
         return thought
@@ -135,7 +138,7 @@ class ThoughtStream:
             thought_type=ThoughtType.OBSERVATION,
             content=content,
             step=self.current_step,
-            metadata=metadata
+            metadata=metadata,
         )
         self._add_thought(thought)
         return thought
@@ -147,7 +150,7 @@ class ThoughtStream:
             thought_type=ThoughtType.RESULT,
             content=content,
             step=self.current_step,
-            metadata=metadata
+            metadata=metadata,
         )
         self._add_thought(thought)
         return thought
@@ -159,7 +162,7 @@ class ThoughtStream:
             thought_type=ThoughtType.ERROR,
             content=content,
             step=self.current_step,
-            metadata=metadata
+            metadata=metadata,
         )
         self._add_thought(thought)
         return thought
@@ -192,8 +195,14 @@ class ThoughtStream:
 class ThoughtContext:
     """Context manager for timing thoughts"""
 
-    def __init__(self, stream: ThoughtStream, agent_name: str,
-                 thought_type: ThoughtType, content: str, **metadata):
+    def __init__(
+        self,
+        stream: ThoughtStream,
+        agent_name: str,
+        thought_type: ThoughtType,
+        content: str,
+        **metadata,
+    ):
         self.stream = stream
         self.agent_name = agent_name
         self.thought_type = thought_type
@@ -213,7 +222,7 @@ class ThoughtContext:
             content=self.content,
             step=self.stream.current_step,
             metadata=self.metadata,
-            duration_ms=duration_ms
+            duration_ms=duration_ms,
         )
         self.stream._add_thought(thought)
         return False

@@ -1,12 +1,20 @@
 """Database service for meal planning persistence"""
+
 import os
 import json
 from typing import List, Optional, Dict, Any
 from contextlib import contextmanager
 
 from src.database.models import (
-    Recipe, UserProfile, Ingredient, MealPlan, AgentThought,
-    get_engine, get_session_factory, init_db, Base
+    Recipe,
+    UserProfile,
+    Ingredient,
+    MealPlan,
+    AgentThought,
+    get_engine,
+    get_session_factory,
+    init_db,
+    Base,
 )
 from src.monitoring.logging import AgentLogger
 
@@ -86,9 +94,7 @@ class DatabaseService:
 
         with self.get_session() as session:
             if session:
-                existing = session.query(Recipe).filter(
-                    Recipe.name == recipe_data["name"]
-                ).first()
+                existing = session.query(Recipe).filter(Recipe.name == recipe_data["name"]).first()
 
                 if existing:
                     for key, value in recipe_data.items():
@@ -112,9 +118,9 @@ class DatabaseService:
         with self.get_session() as session:
             if session:
                 for recipe_data in recipes:
-                    existing = session.query(Recipe).filter(
-                        Recipe.name == recipe_data["name"]
-                    ).first()
+                    existing = (
+                        session.query(Recipe).filter(Recipe.name == recipe_data["name"]).first()
+                    )
 
                     if not existing:
                         # Handle tags - convert list to string if needed
@@ -146,9 +152,11 @@ class DatabaseService:
         if self.use_database:
             with self.get_session() as session:
                 if session:
-                    profile = session.query(UserProfile).filter(
-                        UserProfile.profile_id == profile_id
-                    ).first()
+                    profile = (
+                        session.query(UserProfile)
+                        .filter(UserProfile.profile_id == profile_id)
+                        .first()
+                    )
                     if profile:
                         return profile.to_dict()
 
@@ -167,9 +175,9 @@ class DatabaseService:
         with self.get_session() as session:
             if session:
                 profile_id = profile_data.get("id") or profile_data.get("profile_id")
-                existing = session.query(UserProfile).filter(
-                    UserProfile.profile_id == profile_id
-                ).first()
+                existing = (
+                    session.query(UserProfile).filter(UserProfile.profile_id == profile_id).first()
+                )
 
                 if existing:
                     for key, value in profile_data.items():
@@ -198,9 +206,11 @@ class DatabaseService:
             if session:
                 for profile_data in profiles:
                     profile_id = profile_data.get("id")
-                    existing = session.query(UserProfile).filter(
-                        UserProfile.profile_id == profile_id
-                    ).first()
+                    existing = (
+                        session.query(UserProfile)
+                        .filter(UserProfile.profile_id == profile_id)
+                        .first()
+                    )
 
                     if not existing:
                         # Rename 'id' to 'profile_id'
@@ -232,9 +242,9 @@ class DatabaseService:
         if self.use_database:
             with self.get_session() as session:
                 if session:
-                    ingredient = session.query(Ingredient).filter(
-                        Ingredient.name == name.lower()
-                    ).first()
+                    ingredient = (
+                        session.query(Ingredient).filter(Ingredient.name == name.lower()).first()
+                    )
                     if ingredient:
                         return ingredient.to_dict()
 
@@ -254,9 +264,9 @@ class DatabaseService:
         with self.get_session() as session:
             if session:
                 for name, ing_data in ingredients.items():
-                    existing = session.query(Ingredient).filter(
-                        Ingredient.name == name.lower()
-                    ).first()
+                    existing = (
+                        session.query(Ingredient).filter(Ingredient.name == name.lower()).first()
+                    )
 
                     if not existing:
                         ingredient = Ingredient(
@@ -264,7 +274,7 @@ class DatabaseService:
                             category=ing_data.get("category", "other"),
                             price_per_gram=ing_data.get("price_per_gram", 0.01),
                             typical_serving_grams=ing_data.get("typical_serving_grams", 100),
-                            unit=ing_data.get("unit", "g")
+                            unit=ing_data.get("unit", "g"),
                         )
                         session.add(ingredient)
                         count += 1
@@ -282,9 +292,11 @@ class DatabaseService:
             if session:
                 user_profile_id = None
                 if profile_id:
-                    profile = session.query(UserProfile).filter(
-                        UserProfile.profile_id == profile_id
-                    ).first()
+                    profile = (
+                        session.query(UserProfile)
+                        .filter(UserProfile.profile_id == profile_id)
+                        .first()
+                    )
                     if profile:
                         user_profile_id = profile.id
 
@@ -295,7 +307,7 @@ class DatabaseService:
                     shopping_total=plan_data.get("shopping_total", 0),
                     selected_meals=plan_data.get("selected_meals", []),
                     nutrition_analysis=plan_data.get("nutrition_analysis"),
-                    budget_analysis=plan_data.get("budget_analysis")
+                    budget_analysis=plan_data.get("budget_analysis"),
                 )
                 session.add(meal_plan)
                 session.flush()  # Get the ID
@@ -321,15 +333,22 @@ class DatabaseService:
 
         with self.get_session() as session:
             if session:
-                plans = session.query(MealPlan).order_by(
-                    MealPlan.created_at.desc()
-                ).limit(limit).all()
+                plans = (
+                    session.query(MealPlan).order_by(MealPlan.created_at.desc()).limit(limit).all()
+                )
                 return [p.to_dict() for p in plans]
         return []
 
     # Agent Thought operations
-    def save_thought(self, session_id: str, agent_name: str, step: int,
-                     thought_type: str, content: str, metadata: Dict = None) -> bool:
+    def save_thought(
+        self,
+        session_id: str,
+        agent_name: str,
+        step: int,
+        thought_type: str,
+        content: str,
+        metadata: Dict = None,
+    ) -> bool:
         """Save agent thought to database"""
         if not self.use_database:
             return False
@@ -342,7 +361,7 @@ class DatabaseService:
                     step=step,
                     thought_type=thought_type,
                     content=content,
-                    extra_data=metadata
+                    extra_data=metadata,
                 )
                 session.add(thought)
                 return True
@@ -355,9 +374,12 @@ class DatabaseService:
 
         with self.get_session() as session:
             if session:
-                thoughts = session.query(AgentThought).filter(
-                    AgentThought.session_id == session_id
-                ).order_by(AgentThought.step, AgentThought.created_at).all()
+                thoughts = (
+                    session.query(AgentThought)
+                    .filter(AgentThought.session_id == session_id)
+                    .order_by(AgentThought.step, AgentThought.created_at)
+                    .all()
+                )
                 return [t.to_dict() for t in thoughts]
         return []
 
@@ -376,7 +398,7 @@ class DatabaseService:
         results = {
             "recipes": self.import_recipes_from_json(),
             "profiles": self.import_profiles_from_json(),
-            "ingredients": self.import_ingredients_from_json()
+            "ingredients": self.import_ingredients_from_json(),
         }
         logger.info("import_complete", **results)
         return results

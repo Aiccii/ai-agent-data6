@@ -1,4 +1,5 @@
 """Execution Trace for Agent Steps - MLOps Best Practice"""
+
 from dataclasses import dataclass, field
 from typing import List, Optional
 import uuid
@@ -8,6 +9,7 @@ import time
 @dataclass
 class ExecutionStep:
     """Single step in agent execution"""
+
     step_id: str
     step_number: int
     agent_name: str
@@ -21,6 +23,7 @@ class ExecutionStep:
 @dataclass
 class AgentTrace:
     """Full execution trace for a request"""
+
     trace_id: str
     request_id: str
     steps: List[ExecutionStep] = field(default_factory=list)
@@ -48,7 +51,9 @@ class AgentTracer:
         """Mark the start of a step for duration tracking"""
         self._step_start_time = time.time()
 
-    def add_step(self, agent_name: str, thought: str, action: str, observation: str) -> ExecutionStep:
+    def add_step(
+        self, agent_name: str, thought: str, action: str, observation: str
+    ) -> ExecutionStep:
         """Add a step to the execution trace"""
         duration_ms = 0.0
         if self._step_start_time:
@@ -62,7 +67,7 @@ class AgentTracer:
             action=action,
             observation=observation,
             timestamp=time.time(),
-            duration_ms=duration_ms
+            duration_ms=duration_ms,
         )
         self.steps.append(step)
         self._step_start_time = None
@@ -87,7 +92,7 @@ class AgentTracer:
             end_time=time.time(),
             total_tokens=self.total_tokens,
             success=self.success,
-            error=self.error
+            error=self.error,
         )
 
     def get_full_trace(self) -> dict:
@@ -107,9 +112,11 @@ class AgentTracer:
                     "agent_name": s.agent_name,
                     "thought": s.thought,
                     "action": s.action,
-                    "observation": s.observation[:200] + "..." if len(s.observation) > 200 else s.observation,
-                    "duration_ms": s.duration_ms
+                    "observation": (
+                        s.observation[:200] + "..." if len(s.observation) > 200 else s.observation
+                    ),
+                    "duration_ms": s.duration_ms,
                 }
                 for s in self.steps
-            ]
+            ],
         }

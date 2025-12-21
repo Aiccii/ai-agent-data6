@@ -5,6 +5,7 @@ Seeding modes (controlled by SEED_DATABASE env var):
 - "never": Never seed data automatically
 - "if-empty": Only seed if database tables are empty (default)
 """
+
 import os
 from typing import Dict
 
@@ -42,6 +43,7 @@ class DatabaseSeeder:
             with service.get_session() as session:
                 if session:
                     from src.database.models import Recipe, UserProfile
+
                     recipe_count = session.query(Recipe).count()
                     profile_count = session.query(UserProfile).count()
                     return recipe_count == 0 and profile_count == 0
@@ -56,7 +58,13 @@ class DatabaseSeeder:
 
         with service.get_session() as session:
             if session:
-                from src.database.models import Recipe, UserProfile, Ingredient, MealPlan, AgentThought
+                from src.database.models import (
+                    Recipe,
+                    UserProfile,
+                    Ingredient,
+                    MealPlan,
+                    AgentThought,
+                )
 
                 # Delete in order respecting foreign keys
                 thoughts_deleted = session.query(AgentThought).delete()
@@ -71,7 +79,7 @@ class DatabaseSeeder:
                     profiles=profiles_deleted,
                     ingredients=ingredients_deleted,
                     meal_plans=plans_deleted,
-                    thoughts=thoughts_deleted
+                    thoughts=thoughts_deleted,
                 )
 
                 return {
@@ -79,7 +87,7 @@ class DatabaseSeeder:
                     "profiles_deleted": profiles_deleted,
                     "ingredients_deleted": ingredients_deleted,
                     "meal_plans_deleted": plans_deleted,
-                    "thoughts_deleted": thoughts_deleted
+                    "thoughts_deleted": thoughts_deleted,
                 }
         return {"cleared": False}
 
@@ -123,14 +131,10 @@ class DatabaseSeeder:
             "seeding_completed",
             recipes=results.get("recipes", 0),
             profiles=results.get("profiles", 0),
-            ingredients=results.get("ingredients", 0)
+            ingredients=results.get("ingredients", 0),
         )
 
-        return {
-            "seeded": True,
-            "mode": mode,
-            "imported": results
-        }
+        return {"seeded": True, "mode": mode, "imported": results}
 
 
 def seed_database(mode: str = None) -> Dict[str, any]:

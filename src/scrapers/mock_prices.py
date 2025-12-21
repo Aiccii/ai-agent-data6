@@ -7,31 +7,66 @@ MOCK_PRICES = {
     # ==================== PROTEINS ====================
     "kipfilet": [
         {"name": "AH Kipfilet", "price": 8.99, "unit_price": "€8.99/kg", "store": "ah"},
-        {"name": "Delhaize Kipfilet Bio", "price": 12.49, "unit_price": "€12.49/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Kipfilet Bio",
+            "price": 12.49,
+            "unit_price": "€12.49/kg",
+            "store": "delhaize",
+        },
     ],
     "chicken breast": [
         {"name": "AH Chicken Breast", "price": 8.99, "unit_price": "€8.99/kg", "store": "ah"},
-        {"name": "Delhaize Chicken Filet", "price": 9.49, "unit_price": "€9.49/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Chicken Filet",
+            "price": 9.49,
+            "unit_price": "€9.49/kg",
+            "store": "delhaize",
+        },
     ],
     "chicken thighs": [
         {"name": "AH Chicken Thighs", "price": 6.49, "unit_price": "€6.49/kg", "store": "ah"},
-        {"name": "Colruyt Kippendijen", "price": 5.99, "unit_price": "€5.99/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Kippendijen",
+            "price": 5.99,
+            "unit_price": "€5.99/kg",
+            "store": "colruyt",
+        },
     ],
     "rundvlees": [
         {"name": "AH Rundergehakt", "price": 7.99, "unit_price": "€7.99/500g", "store": "ah"},
-        {"name": "Delhaize Rundergehakt", "price": 8.49, "unit_price": "€8.49/500g", "store": "delhaize"},
+        {
+            "name": "Delhaize Rundergehakt",
+            "price": 8.49,
+            "unit_price": "€8.49/500g",
+            "store": "delhaize",
+        },
     ],
     "ground beef": [
         {"name": "AH Ground Beef", "price": 7.99, "unit_price": "€15.98/kg", "store": "ah"},
-        {"name": "Colruyt Rundergehakt", "price": 7.49, "unit_price": "€14.98/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Rundergehakt",
+            "price": 7.49,
+            "unit_price": "€14.98/kg",
+            "store": "colruyt",
+        },
     ],
     "beef": [
         {"name": "AH Biefstuk", "price": 14.99, "unit_price": "€29.98/kg", "store": "ah"},
-        {"name": "Delhaize Rundvlees", "price": 15.99, "unit_price": "€31.98/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Rundvlees",
+            "price": 15.99,
+            "unit_price": "€31.98/kg",
+            "store": "delhaize",
+        },
     ],
     "pork": [
         {"name": "AH Varkenshaas", "price": 9.99, "unit_price": "€19.98/kg", "store": "ah"},
-        {"name": "Colruyt Varkensvlees", "price": 8.99, "unit_price": "€17.98/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Varkensvlees",
+            "price": 8.99,
+            "unit_price": "€17.98/kg",
+            "store": "colruyt",
+        },
     ],
     "ham": [
         {"name": "AH Ham", "price": 2.49, "unit_price": "€12.45/kg", "store": "ah"},
@@ -51,7 +86,12 @@ MOCK_PRICES = {
     ],
     "zalm": [
         {"name": "AH Zalmfilet", "price": 14.99, "unit_price": "€14.99/400g", "store": "ah"},
-        {"name": "Delhaize Zalm Bio", "price": 16.99, "unit_price": "€16.99/400g", "store": "delhaize"},
+        {
+            "name": "Delhaize Zalm Bio",
+            "price": 16.99,
+            "unit_price": "€16.99/400g",
+            "store": "delhaize",
+        },
     ],
     "salmon": [
         {"name": "AH Salmon Fillet", "price": 14.99, "unit_price": "€37.48/kg", "store": "ah"},
@@ -63,13 +103,22 @@ MOCK_PRICES = {
     ],
     "shrimp": [
         {"name": "AH Garnalen", "price": 8.99, "unit_price": "€44.95/kg", "store": "ah"},
-        {"name": "Delhaize Crevettes", "price": 9.49, "unit_price": "€47.45/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Crevettes",
+            "price": 9.49,
+            "unit_price": "€47.45/kg",
+            "store": "delhaize",
+        },
     ],
     "cod": [
         {"name": "AH Kabeljauw", "price": 12.99, "unit_price": "€32.48/kg", "store": "ah"},
-        {"name": "Colruyt Kabeljauw", "price": 11.99, "unit_price": "€29.98/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Kabeljauw",
+            "price": 11.99,
+            "unit_price": "€29.98/kg",
+            "store": "colruyt",
+        },
     ],
-
     # ==================== VEGETABLES ====================
     "tomaat": [
         {"name": "AH Tomaten", "price": 2.49, "unit_price": "€2.49/kg", "store": "ah"},
@@ -101,7 +150,12 @@ MOCK_PRICES = {
     ],
     "paprika": [
         {"name": "AH Paprika Mix", "price": 2.99, "unit_price": "€2.99/500g", "store": "ah"},
-        {"name": "Delhaize Paprika", "price": 3.29, "unit_price": "€3.29/500g", "store": "delhaize"},
+        {
+            "name": "Delhaize Paprika",
+            "price": 3.29,
+            "unit_price": "€3.29/500g",
+            "store": "delhaize",
+        },
     ],
     "bell pepper": [
         {"name": "AH Bell Peppers", "price": 2.99, "unit_price": "€5.98/kg", "store": "ah"},
@@ -109,11 +163,21 @@ MOCK_PRICES = {
     ],
     "aardappel": [
         {"name": "AH Aardappelen", "price": 2.99, "unit_price": "€2.99/2kg", "store": "ah"},
-        {"name": "Delhaize Aardappelen", "price": 3.49, "unit_price": "€3.49/2kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Aardappelen",
+            "price": 3.49,
+            "unit_price": "€3.49/2kg",
+            "store": "delhaize",
+        },
     ],
     "potato": [
         {"name": "AH Potatoes", "price": 2.99, "unit_price": "€1.50/kg", "store": "ah"},
-        {"name": "Colruyt Aardappelen", "price": 2.69, "unit_price": "€1.35/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Aardappelen",
+            "price": 2.69,
+            "unit_price": "€1.35/kg",
+            "store": "colruyt",
+        },
     ],
     "carrot": [
         {"name": "AH Wortelen", "price": 1.29, "unit_price": "€1.29/kg", "store": "ah"},
@@ -125,23 +189,48 @@ MOCK_PRICES = {
     ],
     "zucchini": [
         {"name": "AH Courgette", "price": 1.49, "unit_price": "€2.98/kg", "store": "ah"},
-        {"name": "Delhaize Courgette", "price": 1.69, "unit_price": "€3.38/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Courgette",
+            "price": 1.69,
+            "unit_price": "€3.38/kg",
+            "store": "delhaize",
+        },
     ],
     "cucumber": [
         {"name": "AH Komkommer", "price": 0.89, "unit_price": "€0.89/stuk", "store": "ah"},
-        {"name": "Colruyt Komkommer", "price": 0.79, "unit_price": "€0.79/stuk", "store": "colruyt"},
+        {
+            "name": "Colruyt Komkommer",
+            "price": 0.79,
+            "unit_price": "€0.79/stuk",
+            "store": "colruyt",
+        },
     ],
     "spinach": [
         {"name": "AH Spinazie", "price": 1.99, "unit_price": "€9.95/kg", "store": "ah"},
-        {"name": "Delhaize Spinazie", "price": 2.29, "unit_price": "€11.45/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Spinazie",
+            "price": 2.29,
+            "unit_price": "€11.45/kg",
+            "store": "delhaize",
+        },
     ],
     "mushrooms": [
         {"name": "AH Champignons", "price": 1.79, "unit_price": "€7.16/kg", "store": "ah"},
-        {"name": "Colruyt Champignons", "price": 1.59, "unit_price": "€6.36/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Champignons",
+            "price": 1.59,
+            "unit_price": "€6.36/kg",
+            "store": "colruyt",
+        },
     ],
     "asparagus": [
         {"name": "AH Asperges", "price": 4.99, "unit_price": "€9.98/kg", "store": "ah"},
-        {"name": "Delhaize Asperges", "price": 5.49, "unit_price": "€10.98/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Asperges",
+            "price": 5.49,
+            "unit_price": "€10.98/kg",
+            "store": "delhaize",
+        },
     ],
     "celery": [
         {"name": "AH Selder", "price": 1.29, "unit_price": "€1.29/stuk", "store": "ah"},
@@ -165,7 +254,12 @@ MOCK_PRICES = {
     ],
     "cauliflower": [
         {"name": "AH Bloemkool", "price": 2.49, "unit_price": "€2.49/stuk", "store": "ah"},
-        {"name": "Delhaize Bloemkool", "price": 2.79, "unit_price": "€2.79/stuk", "store": "delhaize"},
+        {
+            "name": "Delhaize Bloemkool",
+            "price": 2.79,
+            "unit_price": "€2.79/stuk",
+            "store": "delhaize",
+        },
     ],
     "green beans": [
         {"name": "AH Sperziebonen", "price": 2.49, "unit_price": "€4.98/kg", "store": "ah"},
@@ -173,9 +267,13 @@ MOCK_PRICES = {
     ],
     "avocado": [
         {"name": "AH Avocado", "price": 1.49, "unit_price": "€1.49/stuk", "store": "ah"},
-        {"name": "Delhaize Avocado", "price": 1.69, "unit_price": "€1.69/stuk", "store": "delhaize"},
+        {
+            "name": "Delhaize Avocado",
+            "price": 1.69,
+            "unit_price": "€1.69/stuk",
+            "store": "delhaize",
+        },
     ],
-
     # ==================== DAIRY ====================
     "melk": [
         {"name": "AH Volle Melk", "price": 1.29, "unit_price": "€1.29/L", "store": "ah"},
@@ -187,7 +285,12 @@ MOCK_PRICES = {
     ],
     "kaas": [
         {"name": "AH Gouda Kaas", "price": 3.99, "unit_price": "€15.96/kg", "store": "ah"},
-        {"name": "Delhaize Goudse Kaas", "price": 4.49, "unit_price": "€17.96/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Goudse Kaas",
+            "price": 4.49,
+            "unit_price": "€17.96/kg",
+            "store": "delhaize",
+        },
     ],
     "cheese": [
         {"name": "AH Gouda Cheese", "price": 3.99, "unit_price": "€15.96/kg", "store": "ah"},
@@ -195,11 +298,21 @@ MOCK_PRICES = {
     ],
     "eieren": [
         {"name": "AH Eieren (10st)", "price": 2.89, "unit_price": "€0.29/stuk", "store": "ah"},
-        {"name": "Delhaize Eieren (10st)", "price": 3.19, "unit_price": "€0.32/stuk", "store": "delhaize"},
+        {
+            "name": "Delhaize Eieren (10st)",
+            "price": 3.19,
+            "unit_price": "€0.32/stuk",
+            "store": "delhaize",
+        },
     ],
     "eggs": [
         {"name": "AH Eggs (10pc)", "price": 2.89, "unit_price": "€0.29/pc", "store": "ah"},
-        {"name": "Colruyt Eieren (10st)", "price": 2.69, "unit_price": "€0.27/pc", "store": "colruyt"},
+        {
+            "name": "Colruyt Eieren (10st)",
+            "price": 2.69,
+            "unit_price": "€0.27/pc",
+            "store": "colruyt",
+        },
     ],
     "butter": [
         {"name": "AH Roomboter", "price": 2.49, "unit_price": "€9.96/kg", "store": "ah"},
@@ -219,11 +332,21 @@ MOCK_PRICES = {
     ],
     "mozzarella": [
         {"name": "AH Mozzarella", "price": 1.99, "unit_price": "€15.92/kg", "store": "ah"},
-        {"name": "Delhaize Mozzarella", "price": 2.29, "unit_price": "€18.32/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Mozzarella",
+            "price": 2.29,
+            "unit_price": "€18.32/kg",
+            "store": "delhaize",
+        },
     ],
     "parmesan": [
         {"name": "AH Parmezaan", "price": 3.99, "unit_price": "€39.90/kg", "store": "ah"},
-        {"name": "Delhaize Parmezaan", "price": 4.49, "unit_price": "€44.90/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Parmezaan",
+            "price": 4.49,
+            "unit_price": "€44.90/kg",
+            "store": "delhaize",
+        },
     ],
     "feta cheese": [
         {"name": "AH Feta", "price": 2.49, "unit_price": "€12.45/kg", "store": "ah"},
@@ -233,7 +356,6 @@ MOCK_PRICES = {
         {"name": "AH Ricotta", "price": 2.29, "unit_price": "€9.16/kg", "store": "ah"},
         {"name": "Delhaize Ricotta", "price": 2.49, "unit_price": "€9.96/kg", "store": "delhaize"},
     ],
-
     # ==================== GRAINS & CARBS ====================
     "pasta": [
         {"name": "AH Spaghetti", "price": 1.29, "unit_price": "€2.58/kg", "store": "ah"},
@@ -245,7 +367,12 @@ MOCK_PRICES = {
     ],
     "rijst": [
         {"name": "AH Rijst", "price": 2.19, "unit_price": "€2.19/kg", "store": "ah"},
-        {"name": "Delhaize Basmati Rijst", "price": 2.49, "unit_price": "€2.49/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Basmati Rijst",
+            "price": 2.49,
+            "unit_price": "€2.49/kg",
+            "store": "delhaize",
+        },
     ],
     "rice": [
         {"name": "AH Rice", "price": 2.19, "unit_price": "€2.19/kg", "store": "ah"},
@@ -265,7 +392,12 @@ MOCK_PRICES = {
     ],
     "breadcrumbs": [
         {"name": "AH Paneermeel", "price": 1.29, "unit_price": "€2.58/kg", "store": "ah"},
-        {"name": "Delhaize Paneermeel", "price": 1.49, "unit_price": "€2.98/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Paneermeel",
+            "price": 1.49,
+            "unit_price": "€2.98/kg",
+            "store": "delhaize",
+        },
     ],
     "tortillas": [
         {"name": "AH Tortilla Wraps", "price": 1.99, "unit_price": "€1.99/8st", "store": "ah"},
@@ -295,11 +427,15 @@ MOCK_PRICES = {
         {"name": "AH Granola", "price": 2.99, "unit_price": "€5.98/kg", "store": "ah"},
         {"name": "Colruyt Granola", "price": 2.79, "unit_price": "€5.58/kg", "store": "colruyt"},
     ],
-
     # ==================== OILS & CONDIMENTS ====================
     "olijfolie": [
         {"name": "AH Olijfolie", "price": 5.99, "unit_price": "€5.99/500ml", "store": "ah"},
-        {"name": "Delhaize Extra Vergine", "price": 6.49, "unit_price": "€6.49/500ml", "store": "delhaize"},
+        {
+            "name": "Delhaize Extra Vergine",
+            "price": 6.49,
+            "unit_price": "€6.49/500ml",
+            "store": "delhaize",
+        },
     ],
     "olive oil": [
         {"name": "AH Olive Oil", "price": 5.99, "unit_price": "€11.98/L", "store": "ah"},
@@ -307,7 +443,12 @@ MOCK_PRICES = {
     ],
     "oil": [
         {"name": "AH Zonnebloemolie", "price": 2.49, "unit_price": "€2.49/L", "store": "ah"},
-        {"name": "Colruyt Zonnebloemolie", "price": 2.29, "unit_price": "€2.29/L", "store": "colruyt"},
+        {
+            "name": "Colruyt Zonnebloemolie",
+            "price": 2.29,
+            "unit_price": "€2.29/L",
+            "store": "colruyt",
+        },
     ],
     "soy sauce": [
         {"name": "AH Sojasaus", "price": 1.99, "unit_price": "€6.63/L", "store": "ah"},
@@ -319,7 +460,12 @@ MOCK_PRICES = {
     ],
     "balsamic vinegar": [
         {"name": "AH Balsamico", "price": 2.49, "unit_price": "€9.96/L", "store": "ah"},
-        {"name": "Delhaize Balsamico", "price": 2.79, "unit_price": "€11.16/L", "store": "delhaize"},
+        {
+            "name": "Delhaize Balsamico",
+            "price": 2.79,
+            "unit_price": "€11.16/L",
+            "store": "delhaize",
+        },
     ],
     "mustard": [
         {"name": "AH Mosterd", "price": 1.49, "unit_price": "€4.97/kg", "store": "ah"},
@@ -327,7 +473,12 @@ MOCK_PRICES = {
     ],
     "mayo": [
         {"name": "AH Mayonaise", "price": 2.29, "unit_price": "€4.58/kg", "store": "ah"},
-        {"name": "Delhaize Mayonaise", "price": 2.49, "unit_price": "€4.98/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Mayonaise",
+            "price": 2.49,
+            "unit_price": "€4.98/kg",
+            "store": "delhaize",
+        },
     ],
     "mayonnaise": [
         {"name": "AH Mayonaise", "price": 2.29, "unit_price": "€4.58/kg", "store": "ah"},
@@ -339,13 +490,22 @@ MOCK_PRICES = {
     ],
     "lemon": [
         {"name": "AH Citroenen", "price": 0.99, "unit_price": "€0.33/stuk", "store": "ah"},
-        {"name": "Colruyt Citroenen", "price": 0.89, "unit_price": "€0.30/stuk", "store": "colruyt"},
+        {
+            "name": "Colruyt Citroenen",
+            "price": 0.89,
+            "unit_price": "€0.30/stuk",
+            "store": "colruyt",
+        },
     ],
     "lime": [
         {"name": "AH Limoenen", "price": 1.29, "unit_price": "€0.43/stuk", "store": "ah"},
-        {"name": "Delhaize Limoenen", "price": 1.49, "unit_price": "€0.50/stuk", "store": "delhaize"},
+        {
+            "name": "Delhaize Limoenen",
+            "price": 1.49,
+            "unit_price": "€0.50/stuk",
+            "store": "delhaize",
+        },
     ],
-
     # ==================== SAUCES & PREPARED ====================
     "bbq sauce": [
         {"name": "AH BBQ Saus", "price": 1.99, "unit_price": "€3.98/L", "store": "ah"},
@@ -377,7 +537,12 @@ MOCK_PRICES = {
     ],
     "peanut butter": [
         {"name": "AH Pindakaas", "price": 2.49, "unit_price": "€4.98/kg", "store": "ah"},
-        {"name": "Delhaize Pindakaas", "price": 2.79, "unit_price": "€5.58/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Pindakaas",
+            "price": 2.79,
+            "unit_price": "€5.58/kg",
+            "store": "delhaize",
+        },
     ],
     "coconut milk": [
         {"name": "AH Kokosmelk", "price": 1.49, "unit_price": "€3.73/L", "store": "ah"},
@@ -391,7 +556,6 @@ MOCK_PRICES = {
         {"name": "AH Kookwijn Wit", "price": 2.99, "unit_price": "€5.98/L", "store": "ah"},
         {"name": "Colruyt Kookwijn", "price": 2.79, "unit_price": "€5.58/L", "store": "colruyt"},
     ],
-
     # ==================== HERBS & SPICES ====================
     "curry powder": [
         {"name": "AH Kerrie", "price": 1.49, "unit_price": "€29.80/kg", "store": "ah"},
@@ -411,11 +575,21 @@ MOCK_PRICES = {
     ],
     "basil": [
         {"name": "AH Verse Basilicum", "price": 1.49, "unit_price": "€1.49/pot", "store": "ah"},
-        {"name": "Delhaize Basilicum", "price": 1.69, "unit_price": "€1.69/pot", "store": "delhaize"},
+        {
+            "name": "Delhaize Basilicum",
+            "price": 1.69,
+            "unit_price": "€1.69/pot",
+            "store": "delhaize",
+        },
     ],
     "parsley": [
         {"name": "AH Peterselie", "price": 0.99, "unit_price": "€0.99/bos", "store": "ah"},
-        {"name": "Colruyt Peterselie", "price": 0.89, "unit_price": "€0.89/bos", "store": "colruyt"},
+        {
+            "name": "Colruyt Peterselie",
+            "price": 0.89,
+            "unit_price": "€0.89/bos",
+            "store": "colruyt",
+        },
     ],
     "dill": [
         {"name": "AH Dille", "price": 0.99, "unit_price": "€0.99/bos", "store": "ah"},
@@ -439,9 +613,13 @@ MOCK_PRICES = {
     ],
     "capers": [
         {"name": "AH Kappertjes", "price": 1.99, "unit_price": "€19.90/kg", "store": "ah"},
-        {"name": "Colruyt Kappertjes", "price": 1.79, "unit_price": "€17.90/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Kappertjes",
+            "price": 1.79,
+            "unit_price": "€17.90/kg",
+            "store": "colruyt",
+        },
     ],
-
     # ==================== CANNED & LEGUMES ====================
     "beans": [
         {"name": "AH Bonen", "price": 1.09, "unit_price": "€2.73/kg", "store": "ah"},
@@ -449,11 +627,21 @@ MOCK_PRICES = {
     ],
     "kidney beans": [
         {"name": "AH Kidneybonen", "price": 1.19, "unit_price": "€2.98/kg", "store": "ah"},
-        {"name": "Delhaize Kidneybonen", "price": 1.29, "unit_price": "€3.23/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Kidneybonen",
+            "price": 1.29,
+            "unit_price": "€3.23/kg",
+            "store": "delhaize",
+        },
     ],
     "black beans": [
         {"name": "AH Zwarte Bonen", "price": 1.29, "unit_price": "€3.23/kg", "store": "ah"},
-        {"name": "Colruyt Zwarte Bonen", "price": 1.19, "unit_price": "€2.98/kg", "store": "colruyt"},
+        {
+            "name": "Colruyt Zwarte Bonen",
+            "price": 1.19,
+            "unit_price": "€2.98/kg",
+            "store": "colruyt",
+        },
     ],
     "lentils": [
         {"name": "AH Linzen", "price": 1.49, "unit_price": "€2.98/kg", "store": "ah"},
@@ -463,7 +651,6 @@ MOCK_PRICES = {
         {"name": "AH Olijven", "price": 2.29, "unit_price": "€7.63/kg", "store": "ah"},
         {"name": "Colruyt Olijven", "price": 2.09, "unit_price": "€6.97/kg", "store": "colruyt"},
     ],
-
     # ==================== FRUITS ====================
     "banana": [
         {"name": "AH Bananen", "price": 1.49, "unit_price": "€1.49/kg", "store": "ah"},
@@ -471,7 +658,12 @@ MOCK_PRICES = {
     ],
     "blueberries": [
         {"name": "AH Bosbessen", "price": 2.99, "unit_price": "€19.93/kg", "store": "ah"},
-        {"name": "Delhaize Bosbessen", "price": 3.29, "unit_price": "€21.93/kg", "store": "delhaize"},
+        {
+            "name": "Delhaize Bosbessen",
+            "price": 3.29,
+            "unit_price": "€21.93/kg",
+            "store": "delhaize",
+        },
     ],
     "strawberries": [
         {"name": "AH Aardbeien", "price": 2.99, "unit_price": "€7.48/kg", "store": "ah"},
@@ -479,7 +671,12 @@ MOCK_PRICES = {
     ],
     "maple syrup": [
         {"name": "AH Ahornsiroop", "price": 4.99, "unit_price": "€19.96/L", "store": "ah"},
-        {"name": "Delhaize Esdoornsiroop", "price": 5.49, "unit_price": "€21.96/L", "store": "delhaize"},
+        {
+            "name": "Delhaize Esdoornsiroop",
+            "price": 5.49,
+            "unit_price": "€21.96/L",
+            "store": "delhaize",
+        },
     ],
 }
 

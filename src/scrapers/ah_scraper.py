@@ -1,4 +1,5 @@
 """Albert Heijn supermarket scraper - FIXED."""
+
 import time
 import json
 import logging
@@ -44,7 +45,9 @@ class AlbertHeijnScraper(BaseScraper):
                 options.add_argument("--no-sandbox")
                 options.add_argument("--disable-dev-shm-usage")
                 # Add user agent
-                options.add_argument("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36")
+                options.add_argument(
+                    "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+                )
 
                 service = Service(ChromeDriverManager().install())
                 self.driver = webdriver.Chrome(service=service, options=options)
@@ -78,7 +81,7 @@ class AlbertHeijnScraper(BaseScraper):
                 "[class*='ProductCard']",
                 "[class*='product-card']",
                 "article",
-                "div[data-testhook='product-card']"
+                "div[data-testhook='product-card']",
             ]
 
             product_cards = []
@@ -106,11 +109,12 @@ class AlbertHeijnScraper(BaseScraper):
                     # Extract product name - try multiple selectors
                     name = None
                     name_selectors = [
-                        "h2", "h3",
+                        "h2",
+                        "h3",
                         "[data-testid='product-title']",
                         ".product-title",
                         "[class*='title']",
-                        "[class*='Title']"
+                        "[class*='Title']",
                     ]
 
                     for sel in name_selectors:
@@ -132,8 +136,7 @@ class AlbertHeijnScraper(BaseScraper):
                     # Strategy 1: JSON-LD
                     try:
                         script_tag = card.find_element(
-                            By.XPATH,
-                            ".//script[@type='application/ld+json']"
+                            By.XPATH, ".//script[@type='application/ld+json']"
                         )
                         data = json.loads(script_tag.get_attribute("innerHTML"))
                         offers = data.get("offers", {})
@@ -151,7 +154,7 @@ class AlbertHeijnScraper(BaseScraper):
                             ".price-amount",
                             ".price",
                             "[class*='price']",
-                            "[class*='Price']"
+                            "[class*='Price']",
                         ]
 
                         for sel in price_selectors:
@@ -171,8 +174,9 @@ class AlbertHeijnScraper(BaseScraper):
                         try:
                             card_text = card.text
                             import re
+
                             # Look for patterns like "€5.99" or "5,99"
-                            price_matches = re.findall(r'€?\s*(\d+[,\.]\d{2})', card_text)
+                            price_matches = re.findall(r"€?\s*(\d+[,\.]\d{2})", card_text)
                             if price_matches:
                                 price = self._parse_price(price_matches[0])
                                 logger.info(f"Found price via regex: €{price}")
@@ -185,7 +189,7 @@ class AlbertHeijnScraper(BaseScraper):
                         "[data-testid='unit-price']",
                         ".unit-price",
                         "[class*='unitPrice']",
-                        "[class*='unit']"
+                        "[class*='unit']",
                     ]
 
                     for sel in unit_selectors:
@@ -209,13 +213,15 @@ class AlbertHeijnScraper(BaseScraper):
 
                     if name and price > 0:
                         logger.info(f"Product {i+1}: {name} - EUR{price}")
-                        products.append(Product(
-                            name=name,
-                            price=price,
-                            unit_price=unit_price,
-                            url=url or f"{search_url}#{i}",
-                            store=self.store_name
-                        ))
+                        products.append(
+                            Product(
+                                name=name,
+                                price=price,
+                                unit_price=unit_price,
+                                url=url or f"{search_url}#{i}",
+                                store=self.store_name,
+                            )
+                        )
                     else:
                         logger.warning(f"Product {i+1}: name='{name}', price={price} (skipped)")
 
@@ -229,6 +235,7 @@ class AlbertHeijnScraper(BaseScraper):
         except Exception as e:
             logger.error(f"Error searching Albert Heijn for '{query}': {e}")
             import traceback
+
             traceback.print_exc()
             return []
 
@@ -278,7 +285,10 @@ class AlbertHeijnScraper(BaseScraper):
                 try:
                     price_elem = wait.until(
                         EC.presence_of_element_located(
-                            (By.CSS_SELECTOR, "[data-testid='price-amount'], .price, [class*='price']")
+                            (
+                                By.CSS_SELECTOR,
+                                "[data-testid='price-amount'], .price, [class*='price']",
+                            )
                         )
                     )
                     price_text = price_elem.text
@@ -289,8 +299,7 @@ class AlbertHeijnScraper(BaseScraper):
             # Get unit price
             try:
                 unit_elem = self.driver.find_element(
-                    By.CSS_SELECTOR,
-                    "[data-testid='unit-price'], .unit-price, [class*='unit']"
+                    By.CSS_SELECTOR, "[data-testid='unit-price'], .unit-price, [class*='unit']"
                 )
                 unit_price = unit_elem.text.strip()
             except:
@@ -301,7 +310,7 @@ class AlbertHeijnScraper(BaseScraper):
                 price=price,
                 unit_price=unit_price,
                 url=product_url,
-                store=self.store_name
+                store=self.store_name,
             )
 
         except Exception as e:

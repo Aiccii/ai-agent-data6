@@ -21,17 +21,14 @@ def llm(prompt: str) -> str:
     start_time = time.time()
 
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
+        response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
         duration_ms = (time.time() - start_time) * 1000
         logger.info(
             "llm_call_success",
             model="gemini-2.5-flash",
             prompt_length=len(prompt),
             response_length=len(response.text),
-            duration_ms=round(duration_ms, 2)
+            duration_ms=round(duration_ms, 2),
         )
         return response.text
     except Exception as e:
@@ -41,7 +38,7 @@ def llm(prompt: str) -> str:
             model="gemini-2.5-flash",
             error_type=type(e).__name__,
             error_message=str(e),
-            duration_ms=round(duration_ms, 2)
+            duration_ms=round(duration_ms, 2),
         )
         raise
 
@@ -85,5 +82,7 @@ class BaseAgent(ABC):
         """Format recipes for prompt injection"""
         lines = []
         for r in recipes:
-            lines.append(f"- {r['name']}: {r['calories']} cal, {r['protein']}g protein, €{r['cost']}")
+            lines.append(
+                f"- {r['name']}: {r['calories']} cal, {r['protein']}g protein, €{r['cost']}"
+            )
         return "\n".join(lines)

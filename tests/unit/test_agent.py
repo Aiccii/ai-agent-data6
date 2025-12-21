@@ -90,3 +90,250 @@ class TestAgentWithRAG:
         mock_rag = MagicMock()
         agent = ConcreteAgent("test", rag=mock_rag)
         assert agent.rag == mock_rag
+
+
+class TestNutritionistAgent:
+    """Tests for NutritionistAgent."""
+
+    @patch("src.agent.nutrition_agent.llm_json")
+    def test_run_with_llm_response(self, mock_llm):
+        """Test agent run with successful LLM response."""
+        from src.agent.nutrition_agent import NutritionistAgent
+        from src.agent.tools import NutritionTools
+
+        mock_llm.return_value = {"Salad": {"score": 0.9, "reason": "Good balance"}}
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = [
+            {"name": "Salad", "calories": 350, "protein": 25, "carbs": 20, "fat": 15}
+        ]
+
+        agent = NutritionistAgent(
+            "nutritionist",
+            rag=mock_rag,
+            tools={"nutrition": NutritionTools()}
+        )
+        result = agent.run({"calories": 2000, "protein_min": 50})
+
+        assert "Salad" in result
+        mock_rag.search.assert_called_once()
+
+    @patch("src.agent.nutrition_agent.llm_json")
+    def test_run_fallback_to_tools(self, mock_llm):
+        """Test agent falls back to tools when LLM fails."""
+        from src.agent.nutrition_agent import NutritionistAgent
+        from src.agent.tools import NutritionTools
+
+        mock_llm.return_value = None  # LLM fails
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = [
+            {"name": "Salad", "calories": 350, "protein": 25, "carbs": 20, "fat": 15}
+        ]
+
+        agent = NutritionistAgent(
+            "nutritionist",
+            rag=mock_rag,
+            tools={"nutrition": NutritionTools()}
+        )
+        result = agent.run({"calories": 2000, "protein_min": 50})
+
+        assert "Salad" in result
+        assert "score" in result["Salad"]
+
+    def test_run_no_recipes(self):
+        """Test agent returns empty when no recipes found."""
+        from src.agent.nutrition_agent import NutritionistAgent
+
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = []
+
+        agent = NutritionistAgent("nutritionist", rag=mock_rag)
+        result = agent.run({"calories": 2000})
+
+        assert result == {}
+
+
+class TestBudgetAgent:
+    """Tests for BudgetAgent."""
+
+    @patch("src.agent.budget_agent.llm_json")
+    def test_run_with_llm_response(self, mock_llm):
+        """Test agent run with successful LLM response."""
+        from src.agent.budget_agent import BudgetAgent
+        from src.agent.tools import BudgetTools
+
+        mock_llm.return_value = {"Pasta": {"score": 0.85, "cost": 3.5}}
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = [
+            {"name": "Pasta", "cost": 3.5, "ingredients": ["pasta", "tomato"]}
+        ]
+
+        agent = BudgetAgent(
+            "budget",
+            rag=mock_rag,
+            tools={"budget": BudgetTools()}
+        )
+        result = agent.run({"budget": 70, "household_size": 1})
+
+        assert "Pasta" in result
+        mock_rag.search.assert_called_once()
+
+    @patch("src.agent.budget_agent.llm_json")
+    def test_run_fallback_to_tools(self, mock_llm):
+        """Test agent falls back to tools when LLM fails."""
+        from src.agent.budget_agent import BudgetAgent
+        from src.agent.tools import BudgetTools
+
+        mock_llm.return_value = None  # LLM fails
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = [
+            {"name": "Pasta", "cost": 3.5, "ingredients": ["pasta", "tomato"]}
+        ]
+
+        agent = BudgetAgent(
+            "budget",
+            rag=mock_rag,
+            tools={"budget": BudgetTools()}
+        )
+        result = agent.run({"budget": 70, "household_size": 2})
+
+        assert "Pasta" in result
+        assert "score" in result["Pasta"]
+
+    def test_run_no_recipes(self):
+        """Test agent returns empty when no recipes found."""
+        from src.agent.budget_agent import BudgetAgent
+
+        mock_rag = MagicMock()
+        mock_rag.search.return_value = []
+
+        agent = BudgetAgent("budget", rag=mock_rag)
+        result = agent.run({"budget": 50})
+
+        assert result == {}
+
+
+class TestCuratorAgent:
+    """Tests for RecipeCuratorAgent."""
+
+    @patch("src.agent.curator_agent.llm_json")
+    def test_run_with_llm_response(self, mock_llm):
+        """Test curator selects meals with LLM."""
+        from src.agent.curator_agent import RecipeCuratorAgent
+        from src.agent.tools import RecipeTools
+
+        mock_llm.return_value = {"selected_meals": ["Salad", "Pasta"]}
+        mock_rag = MagicMock()
+        mock_rag.get_all.return_value = [
+            {"name": "Salad", "calories": 300, "protein": 20, "tags": "healthy"},
+            {"name": "Pasta", "calories": 500, "protein": 15, "tags": "italian"},
+        ]
+
+        agent = RecipeCuratorAgent(
+            "curator",
+            rag=mock_rag,
+            tools={"recipes": RecipeTools()}
+        )
+
+        result = agent.run({"preferences": "healthy"})
+
+        assert result is not None
+        assert "selected_meals" in result
+
+    @patch("src.agent.curator_agent.llm_json")
+    def test_run_fallback_to_tools(self, mock_llm):
+        """Test curator falls back to tool selection."""
+        from src.agent.curator_agent import RecipeCuratorAgent
+        from src.agent.tools import RecipeTools
+
+        mock_llm.return_value = None  # LLM fails
+        mock_rag = MagicMock()
+        mock_rag.get_all.return_value = [
+            {"name": "Salad", "calories": 300, "protein": 20, "tags": "healthy", "prep_time": 15},
+            {"name": "Pasta", "calories": 500, "protein": 15, "tags": "italian", "prep_time": 25},
+        ]
+
+        agent = RecipeCuratorAgent(
+            "curator",
+            rag=mock_rag,
+            tools={"recipes": RecipeTools()}
+        )
+
+        result = agent.run(
+            {"preferences": "healthy"},
+            nutrition_scores={"Salad": {"score": 0.9}, "Pasta": {"score": 0.7}},
+            budget_scores={"Salad": {"score": 0.8}, "Pasta": {"score": 0.9}}
+        )
+
+        assert "selected_meals" in result
+        assert isinstance(result["selected_meals"], list)
+
+
+class TestSchedulerAgent:
+    """Tests for SchedulerAgent."""
+
+    @patch("src.agent.scheduler_agent.llm_json")
+    def test_run_builds_schedule(self, mock_llm):
+        """Test scheduler builds weekly plan."""
+        from src.agent.scheduler_agent import SchedulerAgent
+        from src.agent.tools import ScheduleTools
+
+        mock_llm.return_value = None  # Force tool fallback
+        mock_rag = MagicMock()
+        mock_rag.get_all.return_value = [
+            {"name": "Salad", "ingredients": ["lettuce", "tomato"], "cost": 5.0},
+            {"name": "Pasta", "ingredients": ["pasta", "sauce"], "cost": 4.0},
+            {"name": "Soup", "ingredients": ["vegetables", "broth"], "cost": 3.0},
+        ]
+
+        agent = SchedulerAgent(
+            "scheduler",
+            rag=mock_rag,
+            tools={"schedule": ScheduleTools()}
+        )
+
+        result = agent.run(
+            {"household_size": 1, "meals_per_day": 3},
+            meals=["Salad", "Pasta", "Soup"]
+        )
+
+        assert "weekly_plan" in result
+        assert "shopping_list" in result
+        assert "monday" in result["weekly_plan"]
+
+    @patch("src.agent.scheduler_agent.llm_json")
+    def test_run_with_llm_response(self, mock_llm):
+        """Test scheduler with LLM-provided plan."""
+        from src.agent.scheduler_agent import SchedulerAgent
+        from src.agent.tools import ScheduleTools
+
+        mock_llm.return_value = {
+            "weekly_plan": {
+                "monday": {"breakfast": "Salad", "lunch": "Pasta", "dinner": "Soup"},
+                "tuesday": {"breakfast": "Pasta", "lunch": "Soup", "dinner": "Salad"},
+                "wednesday": {"breakfast": "Soup", "lunch": "Salad", "dinner": "Pasta"},
+                "thursday": {"breakfast": "Salad", "lunch": "Pasta", "dinner": "Soup"},
+                "friday": {"breakfast": "Pasta", "lunch": "Soup", "dinner": "Salad"},
+                "saturday": {"breakfast": "Soup", "lunch": "Salad", "dinner": "Pasta"},
+                "sunday": {"breakfast": "Salad", "lunch": "Pasta", "dinner": "Soup"},
+            }
+        }
+        mock_rag = MagicMock()
+        mock_rag.get_all.return_value = [
+            {"name": "Salad", "ingredients": ["lettuce", "tomato"], "cost": 5.0},
+            {"name": "Pasta", "ingredients": ["pasta", "sauce"], "cost": 4.0},
+            {"name": "Soup", "ingredients": ["vegetables", "broth"], "cost": 3.0},
+        ]
+
+        agent = SchedulerAgent(
+            "scheduler",
+            rag=mock_rag,
+            tools={"schedule": ScheduleTools()}
+        )
+
+        result = agent.run(
+            {"household_size": 1, "meals_per_day": 3},
+            meals=["Salad", "Pasta", "Soup"]
+        )
+
+        assert "weekly_plan" in result
+        assert "shopping_list" in result

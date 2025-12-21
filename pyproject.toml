@@ -1,0 +1,76 @@
+[project]
+name = "meal-planning-agent"
+version = "1.0.0"
+description = "Multi-agent AI system for meal planning and nutrition optimization"
+authors = [
+    {name = "Yassine Aichi"},
+    {name = "Ionut Diaconu"}
+]
+requires-python = ">=3.11"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: end-to-end tests requiring real API",
+    "integration: integration tests",
+    "unit: unit tests"
+]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "*/__pycache__/*",
+    "src/scrapers/*",
+    "src/database/*",
+    "src/api/main.py",
+    "src/api/routes.py",
+    "src/monitoring/tracer.py",
+    "src/agent/thought_stream.py",
+    "src/agent/main_agent.py",
+    "src/agent/profile_matcher.py"
+]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError"
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+exclude = '''
+/(
+    \.git
+    | \.venv
+    | __pycache__
+    | \.pytest_cache
+)/
+'''
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_configs = true
+explicit_package_bases = true
+mypy_path = "."
+exclude = [
+    "tests/",
+    "venv/"
+]
+
+[tool.flake8]
+max-line-length = 100
+exclude = [".git", "__pycache__", ".venv", "venv"]
+ignore = ["E501", "W503"]

@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
     if seed_mode != "never":
         try:
             from src.database.seeder import seed_database
+
             result = seed_database(seed_mode)
             if result.get("seeded"):
                 imported = result.get("imported", {})
@@ -38,7 +39,7 @@ async def lifespan(app: FastAPI):
                     "database_seeded",
                     recipes=imported.get("recipes", 0),
                     profiles=imported.get("profiles", 0),
-                    ingredients=imported.get("ingredients", 0)
+                    ingredients=imported.get("ingredients", 0),
                 )
             else:
                 logger.info("database_seed_skipped", reason=result.get("reason"))
@@ -49,6 +50,7 @@ async def lifespan(app: FastAPI):
     logger.info("pre_initializing_agent")
     try:
         from src.api.routes import get_agent
+
         get_agent()  # This loads the agent, RAG, and embedding models
         logger.info("agent_ready")
     except Exception as e:
@@ -64,31 +66,33 @@ app = FastAPI(
     title="Meal Planning Agent API",
     description="Multi-agent meal planning with RAG",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 # Get the directory where this file is located
 BASE_DIR = Path(__file__).parent
 
+
 # Prometheus metrics endpoint (at root for standard scraping)
 @app.get("/metrics")
 async def metrics():
     """Prometheus metrics endpoint"""
-    return Response(
-        content=get_metrics(),
-        media_type=get_metrics_content_type()
-    )
+    return Response(content=get_metrics(), media_type=get_metrics_content_type())
+
 
 # Mount static files (after /metrics to avoid conflict)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
 
 # Serve the chat interface at root
 @app.get("/")
 async def root():
     return FileResponse(BASE_DIR / "static" / "index.html")
 
+
 app.include_router(router, prefix="/api")
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000)

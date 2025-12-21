@@ -1,4 +1,5 @@
 """Delhaize supermarket scraper - FIXED."""
+
 import time
 import logging
 from typing import List, Optional
@@ -42,7 +43,9 @@ class DelhaizeScraper(BaseScraper):
                 options.add_argument("--no-sandbox")
                 options.add_argument("--disable-dev-shm-usage")
                 # Add user agent to avoid detection
-                options.add_argument("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+                options.add_argument(
+                    "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                )
 
                 service = Service(ChromeDriverManager().install())
                 self.driver = webdriver.Chrome(service=service, options=options)
@@ -79,7 +82,7 @@ class DelhaizeScraper(BaseScraper):
                 "[class*='product-card']",
                 ".product-item",
                 "article",
-                "div[data-product-id]"
+                "div[data-product-id]",
             ]
 
             product_cards = []
@@ -104,7 +107,13 @@ class DelhaizeScraper(BaseScraper):
                 try:
                     # Extract product name - try multiple selectors
                     name = None
-                    name_selectors = ["h2", "h3", "[data-testid='product-title']", ".product-title", "[class*='title']"]
+                    name_selectors = [
+                        "h2",
+                        "h3",
+                        "[data-testid='product-title']",
+                        ".product-title",
+                        "[class*='title']",
+                    ]
                     for sel in name_selectors:
                         try:
                             name_elem = card.find_element(By.CSS_SELECTOR, sel)
@@ -124,7 +133,7 @@ class DelhaizeScraper(BaseScraper):
                         "[data-testid='price']",
                         ".price",
                         "[class*='price']",
-                        "[class*='Price']"
+                        "[class*='Price']",
                     ]
 
                     for sel in price_selectors:
@@ -143,7 +152,7 @@ class DelhaizeScraper(BaseScraper):
                     try:
                         unit_elem = card.find_element(
                             By.CSS_SELECTOR,
-                            "[data-testid='product-block-price-per-unit'], .unit-price, [class*='unit']"
+                            "[data-testid='product-block-price-per-unit'], .unit-price, [class*='unit']",
                         )
                         unit_price = unit_elem.text.strip()
                     except:
@@ -160,13 +169,15 @@ class DelhaizeScraper(BaseScraper):
                         pass
 
                     if name and price > 0:
-                        products.append(Product(
-                            name=name,
-                            price=price,
-                            unit_price=unit_price,
-                            url=url or f"{search_url}#{i}",
-                            store=self.store_name
-                        ))
+                        products.append(
+                            Product(
+                                name=name,
+                                price=price,
+                                unit_price=unit_price,
+                                url=url or f"{search_url}#{i}",
+                                store=self.store_name,
+                            )
+                        )
 
                 except Exception as e:
                     logger.warning(f"Error parsing product {i}: {e}")
@@ -178,6 +189,7 @@ class DelhaizeScraper(BaseScraper):
         except Exception as e:
             logger.error(f"Error searching Delhaize for '{query}': {e}")
             import traceback
+
             traceback.print_exc()
             return []
 
@@ -194,9 +206,7 @@ class DelhaizeScraper(BaseScraper):
 
             # Get product title
             try:
-                title = wait.until(
-                    EC.presence_of_element_located((By.TAG_NAME, "h1"))
-                ).text
+                title = wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1"))).text
             except TimeoutException:
                 title = "Unknown Product"
 
@@ -204,9 +214,11 @@ class DelhaizeScraper(BaseScraper):
             try:
                 price_div = wait.until(
                     EC.presence_of_element_located(
-                        (By.CSS_SELECTOR,
-                         "div[data-stellar='st-web-price'][data-testid='product-block-price'], "
-                         ".product-price, [class*='price']")
+                        (
+                            By.CSS_SELECTOR,
+                            "div[data-stellar='st-web-price'][data-testid='product-block-price'], "
+                            ".product-price, [class*='price']",
+                        )
                     )
                 )
                 try:
@@ -225,7 +237,10 @@ class DelhaizeScraper(BaseScraper):
             try:
                 unit_div = wait.until(
                     EC.presence_of_element_located(
-                        (By.CSS_SELECTOR, "div[data-testid='product-block-price-per-unit'], .unit-price")
+                        (
+                            By.CSS_SELECTOR,
+                            "div[data-testid='product-block-price-per-unit'], .unit-price",
+                        )
                     )
                 )
                 unit_price = unit_div.find_element(By.TAG_NAME, "span").text
@@ -237,7 +252,7 @@ class DelhaizeScraper(BaseScraper):
                 price=price,
                 unit_price=unit_price,
                 url=product_url,
-                store=self.store_name
+                store=self.store_name,
             )
 
         except Exception as e:

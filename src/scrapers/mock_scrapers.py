@@ -2,6 +2,7 @@
 Mock scrapers that return realistic data without actually scraping.
 Perfect for demos and presentations!
 """
+
 import time
 import logging
 from typing import List, Optional
@@ -39,13 +40,15 @@ class MockScraper(BaseScraper):
 
         products = []
         for p in store_products[:max_results]:
-            products.append(Product(
-                name=p["name"],
-                price=p["price"],
-                unit_price=p.get("unit_price"),
-                url=f"{self.base_url}/product/{query_lower}",
-                store=self.store_name
-            ))
+            products.append(
+                Product(
+                    name=p["name"],
+                    price=p["price"],
+                    unit_price=p.get("unit_price"),
+                    url=f"{self.base_url}/product/{query_lower}",
+                    store=self.store_name,
+                )
+            )
 
         logger.info(f"Mock: Found {len(products)} products for '{query}' at {self.store_name}")
         return products

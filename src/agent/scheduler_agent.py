@@ -19,7 +19,7 @@ class SchedulerAgent(BaseAgent):
             meals_per_day=meals_per_day,
             max_prep_time=max_prep_time,
             selected_meals=str(selected_meals),
-            recipes=self.format_recipes(selected_recipes)
+            recipes=self.format_recipes(selected_recipes),
         )
 
         # Call LLM for scheduling
@@ -30,7 +30,7 @@ class SchedulerAgent(BaseAgent):
             result = self.tools["schedule"].build(
                 selected_recipes if selected_recipes else selected_meals,
                 household_size=household_size,
-                meals_per_day=meals_per_day
+                meals_per_day=meals_per_day,
             )
         else:
             # LLM provided weekly_plan - rebuild shopping list with proper pricing data

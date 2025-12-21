@@ -335,7 +335,9 @@ class TestIngredientPriceCalculator:
         """Cost per serving should be calculated"""
         ingredients = ["pasta", "tomato"]
         result = self.calc.calculate_recipe_cost(ingredients, servings=4)
-        assert result["cost_per_serving"] == result["total_cost"] / 4
+        # Use approximate comparison for floating point
+        expected = result["total_cost"] / 4
+        assert abs(result["cost_per_serving"] - expected) < 0.01
 
     def test_partial_ingredient_match(self):
         """Partial ingredient names should match"""
