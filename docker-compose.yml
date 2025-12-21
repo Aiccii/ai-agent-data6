@@ -68,8 +68,10 @@ services:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
     restart: unless-stopped
-    profiles:
-      - monitoring
+    depends_on:
+      - agent
+    networks:
+      - default
 
   # Grafana for dashboards
   grafana:
@@ -78,11 +80,16 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./deployment/grafana/provisioning:/etc/grafana/provisioning
+      - ./deployment/grafana/dashboards:/var/lib/grafana/dashboards
     restart: unless-stopped
-    profiles:
-      - monitoring
+    depends_on:
+      - prometheus
+    networks:
+      - default
 
 volumes:
   redis_data:
